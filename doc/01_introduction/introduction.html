@@ -6,10 +6,10 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="2. igus® dryve D1 Controllers" href="../02_igus_dryve_d1/00_index.html"><link rel="prev" title="LinuxCNC Gantry Robot System" href="../../index.html">
         <link rel="prefetch" href="../../_static/logo_udc_gtec_citic.svg" as="image">
 
-    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>1. Introduction - LinuxCNC Gantry Robot System</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=4e80d089" />
@@ -296,8 +296,8 @@
 <p>In our system, LinuxCNC communicates with the igus® dryve D1 controllers via the MESA 7I96S and 7I77 boards. LinuxCNC is responsible for coordinating the operation of all motors, providing precise, real-time control over the system.</p>
 <p>Detailed information on LinuxCNC’s operation and configuration can be found in <a class="reference internal" href="../03_linuxcnc/00_index.html#sec-linuxcnc"><span class="std std-numref">Section 3</span></a>.</p>
 </section>
-<section id="system-hardware">
-<span id="sec-hardware"></span><h2><span class="section-number">1.2. </span>System Hardware<a class="headerlink" href="#system-hardware" title="Link to this heading">¶</a></h2>
+<section id="sec-hardware">
+<span id="system-hardware"></span><h2><span class="section-number">1.2. </span>System Hardware<a class="headerlink" href="#sec-hardware" title="Link to this heading">¶</a></h2>
 <p>The following section describe the different hardware components of the system, such as the motor controllers, interface boards, motors, and safety systems. <a class="reference internal" href="#fig-electrical-overview"><span class="std std-numref">Fig. 3</span></a> belowshows the electrical cabinet and rack that house the interface boards, motor controllers, and power supplies.</p>
 <figure class="align-default" id="fig-electrical-overview">
 <a class="reference internal image-reference" href="../../_images/electrical_cabinet_and_rack.jpg"><img alt="../../_images/electrical_cabinet_and_rack.jpg" src="../../_images/electrical_cabinet_and_rack.jpg" style="width: 75%;" />
@@ -332,13 +332,13 @@
 <section id="interface-boards">
 <h3><span class="section-number">1.2.2. </span>Interface Boards<a class="headerlink" href="#interface-boards" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Main Board</strong> <a class="reference external" href="https://store.mesanet.com/index.php?route=product/product&amp;amp;product_id=374">MESA 7I96S</a>: This board is the primary hardware interface between LinuxCNC and the igus® dryve D1 controllers. It connects to the computer running LinuxCNC via an Ethernet connection. Its main functions include:</p>
+<li><p><strong>Main Board</strong> <a class="reference external" href="https://store.mesanet.com/index.php?route=product/product&amp;product_id=374">MESA 7I96S</a>: This board is the primary hardware interface between LinuxCNC and the igus® dryve D1 controllers. It connects to the computer running LinuxCNC via an Ethernet connection. Its main functions include:</p>
 <ul>
 <li><p>Controlling the stepper motor by sending step and direction signals to its designated igus® dryve D1 controller.</p></li>
 <li><p>Receiving input signals from limit switches.</p></li>
 </ul>
 </li>
-<li><p><strong>Expansion Board</strong> <a class="reference external" href="https://store.mesanet.com/index.php?route=product/product&amp;amp;product_id=120">MESA 7I77</a>: This board connects to the 7I96S board via a 25-pin flat cable. Its primary functions are:</p>
+<li><p><strong>Expansion Board</strong> <a class="reference external" href="https://store.mesanet.com/index.php?route=product/product&amp;product_id=120">MESA 7I77</a>: This board connects to the 7I96S board via a 25-pin flat cable. Its primary functions are:</p>
 <ul>
 <li><p>Controlling the brushless motor by sending an analog speed signal to its corresponding igus® dryve D1 controller.</p></li>
 <li><p>Receiving position feedback signals from motor encoders.</p></li>
@@ -430,13 +430,13 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2000–2022 LinuxCNC.org; 2025 Tomás Domínguez Bolaño, Valentín Barral Vales, Carlos José Escudero Cascón, and José Antonio García Naya (CITIC Research Center, University of A Coruña, Spain)
+                Copyright &#169; 2000–2022 LinuxCNC.org; 2026 Tomás Domínguez Bolaño, Valentín Barral Vales, Carlos José Escudero Cascón, and José Antonio García Naya (CITIC Research Center, University of A Coruña, Spain)
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Nov 26, 2025</div>
+              Last updated on Dec 10, 2026</div>
           </div>
           <div class="right-details">
             
@@ -459,7 +459,7 @@
             <ul>
 <li><a class="reference internal" href="#">1. Introduction</a><ul>
 <li><a class="reference internal" href="#linuxcnc">1.1. LinuxCNC</a></li>
-<li><a class="reference internal" href="#system-hardware">1.2. System Hardware</a><ul>
+<li><a class="reference internal" href="#sec-hardware">1.2. System Hardware</a><ul>
 <li><a class="reference internal" href="#main-components">1.2.1. Main Components</a></li>
 <li><a class="reference internal" href="#interface-boards">1.2.2. Interface Boards</a></li>
 <li><a class="reference internal" href="#motors-and-actuators">1.2.3. Motors and Actuators</a></li>
@@ -481,8 +481,8 @@
     </aside>
   </div>
 </div><script src="../../_static/documentation_options.js?v=5929fcd5"></script>
-    <script src="../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>

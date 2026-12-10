@@ -6,10 +6,10 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="2.3. “Axis” Page" href="03_axis_page.html"><link rel="prev" title="2.1. “Start” Page" href="01_start_page.html">
         <link rel="prefetch" href="../../_static/logo_udc_gtec_citic.svg" as="image">
 
-    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>2.2. “Motor” Page - LinuxCNC Gantry Robot System</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=4e80d089" />
@@ -362,8 +362,8 @@
 </table>
 </div>
 </section>
-<section id="motor">
-<span id="sec-motor-motor"></span><h2><span class="section-number">2.2.2. </span>Motor<a class="headerlink" href="#motor" title="Link to this heading">¶</a></h2>
+<section id="sec-motor-motor">
+<span id="motor"></span><h2><span class="section-number">2.2.2. </span>Motor<a class="headerlink" href="#sec-motor-motor" title="Link to this heading">¶</a></h2>
 <ul>
 <li><p><strong>Motor Type</strong>: The type of motor. Select “EC/BLDC (Brush-Less DC Motor)” for the brushless motors (X1, X2, Y) and “ST (Stepper Motor)” for the stepper motor (Z).</p></li>
 <li><p><strong>Article Number</strong>: For igus® motors, you can select the motor’s article number. In that case, parameters such as “Motor Current,” “Boost Current,” “Holding Current,” “Step Angle,” and “Pole pairs,” along with other settings in the “Gear,” “Feedback,” “Closed Loop,” “Brake,” and “Braking Resistor” sections, will be automatically populated with default values corresponding to the selected motor model.</p>
@@ -398,7 +398,7 @@
 <li><p><strong>Holding Current (A)</strong>: Defines the current supplied to the motor when it is stopped. This setting is applicable only to open-loop stepper motors, otherwise the parameter will be disabled and grayed out.</p>
 <p>In our gantry robot, the controller was configured for closed-loop operation, so this option is disabled.</p>
 </li>
-<li><p><strong>Step Mode</strong>: This setting is applicable only to stepper motors, otherwise it will be disabled and grayed out. This parameter defines the microstepping technique to control the motor <span id="id1">[<a class="reference internal" href="../../bibliography.html#id5" title="Austin Hughes. Electric Motors and Drives: Fundamentals, Types and Applications. Newnes, 3 edition, 2006.">Hug06</a>, <a class="reference internal" href="../../bibliography.html#id2" title="Wikipedia contributors. Stepper motor — Wikipedia, the free encyclopedia. 2023. URL: https://en.wikipedia.org/w/index.php?title=Stepper_motor&amp;oldid=1166298756 (visited on 2023-10-06).">Wikipediacontributors23a</a>]</span>. Instead of moving the motor one full step at a time (1/1 step mode), microstepping divides each step into smaller fractions, enabling a greater number of intermediate positions. Available modes include “Auto,” 1/1 (full step), 1/2, 1/4, 1/8, 1/16, 1/32, and 1/64.</p>
+<li><p><strong>Step Mode</strong>: This setting is applicable only to stepper motors, otherwise it will be disabled and grayed out. This parameter defines the microstepping technique to control the motor <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../bibliography.html#id5" title="Austin Hughes. Electric Motors and Drives: Fundamentals, Types and Applications. Newnes, 3 edition, 2006.">Hug06</a>, <a class="reference internal" href="../../bibliography.html#id2" title="Wikipedia contributors. Stepper motor — Wikipedia, the free encyclopedia. 2023. URL: https://en.wikipedia.org/w/index.php?title=Stepper_motor&amp;oldid=1166298756 (visited on 2023-10-06).">Wikipediacontributors23a</a>]</span>. Instead of moving the motor one full step at a time (1/1 step mode), microstepping divides each step into smaller fractions, enabling a greater number of intermediate positions. Available modes include “Auto,” 1/1 (full step), 1/2, 1/4, 1/8, 1/16, 1/32, and 1/64.</p>
 <p>Smaller step sizes result in more precise positioning, improved movement stability, and reduced noise emission. However, the theoretical maximum speed will decrease. For example, a motor with a 1.8° step angle requires 200 steps to complete one revolution in 1/1 step mode. Generally, for a step angle <span class="math notranslate nohighlight">\(\theta\)</span> and 1/N step mode, <span class="math notranslate nohighlight">\(360N/\theta\)</span> steps are needed per revolution. Given that the controller can process step pulses with a minimum pulse period <span class="math notranslate nohighlight">\(T\)</span>, the theoretical maximum motor speed in RPM will be <span class="math notranslate nohighlight">\(60\theta/(360NT) = \theta/(6NT)\)</span>. Therefore, for a 1/N step mode, the theoretical maximum speed will be reduced by a factor of N compared to the theoretical maximum speed of the 1/1 mode.</p>
 <p>The igus® dryve D1 documentation specifies a minimum step pulse period of 40 μs. However, the actual minimum period is smaller. Using a signal generator and an oscilloscope, we have verified that the actual minimum step pulse period supported by the igus® dryve D1 is 4 μs. <a class="reference internal" href="#tab-step-modes"><span class="std std-numref">Table 2</span></a> shows the steps per revolution and theoretical maximum speeds in RPM for each step mode, considering a 1.8° step angle and a 4 μs minimum step pulse period. Note that the speeds presented in the table are theoretical values calculated from the formula <span class="math notranslate nohighlight">\(\theta/(6NT)\)</span>. In practice, stepper motors are not designed to reach high speeds. The maximum speed of a stepper motor depends on the motor model, but typically these motors do not exceed 1000 RPM.</p>
 <p>In our gantry robot setup, we have set the step mode to 1/32 for the Z axis stepper motor.</p>
@@ -539,13 +539,13 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2000–2022 LinuxCNC.org; 2025 Tomás Domínguez Bolaño, Valentín Barral Vales, Carlos José Escudero Cascón, and José Antonio García Naya (CITIC Research Center, University of A Coruña, Spain)
+                Copyright &#169; 2000–2022 LinuxCNC.org; 2026 Tomás Domínguez Bolaño, Valentín Barral Vales, Carlos José Escudero Cascón, and José Antonio García Naya (CITIC Research Center, University of A Coruña, Spain)
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Nov 26, 2025</div>
+              Last updated on Dec 10, 2026</div>
           </div>
           <div class="right-details">
             
@@ -568,7 +568,7 @@
             <ul>
 <li><a class="reference internal" href="#">2.2. “Motor” Page</a><ul>
 <li><a class="reference internal" href="#motor-configuration-summary">2.2.1. Motor Configuration Summary</a></li>
-<li><a class="reference internal" href="#motor">2.2.2. Motor</a></li>
+<li><a class="reference internal" href="#sec-motor-motor">2.2.2. Motor</a></li>
 <li><a class="reference internal" href="#gear">2.2.3. Gear</a></li>
 <li><a class="reference internal" href="#feedback">2.2.4. Feedback</a></li>
 <li><a class="reference internal" href="#closed-loop">2.2.5. Closed Loop</a></li>
@@ -586,12 +586,12 @@
     </aside>
   </div>
 </div><script src="../../_static/documentation_options.js?v=5929fcd5"></script>
-    <script src="../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     </body>
 </html>

@@ -6,10 +6,10 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="5. calibxyzkins - Calibrated XYZ Kinematics Module for LinuxCNC" href="../05_calibxyzkins_module/00_index.html"><link rel="prev" title="4.2. Data and Calibration" href="02_calibration.html">
         <link rel="prefetch" href="../../_static/logo_udc_gtec_citic.svg" as="image">
 
-    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>4.3. Usage - LinuxCNC Gantry Robot System</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=4e80d089" />
@@ -272,21 +272,22 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section class="tex2jax_ignore mathjax_ignore" id="usage">
-<span id="sec-usage"></span><h1><span class="section-number">4.3. </span>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h1>
+          <section class="tex2jax_ignore mathjax_ignore" id="sec-usage">
+<span id="usage"></span><h1><span class="section-number">4.3. </span>Usage<a class="headerlink" href="#sec-usage" title="Link to this heading">¶</a></h1>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p>Remember that the calibration process assumes that the gantry data is the commanded position of the gantry robot and the OptiTrack data is the actual position of the gantry robot. After the calibration is complete, the scripts that evaluate the calibration results correct the OptiTrack data with the calibration parameters.</p>
+<p>Remember that the calibration process assumes that the gantry data is the encoder position of the gantry robot and the OptiTrack data is the actual position of the gantry robot. The scripts that evaluate the calibration results align the OptiTrack data and correct the gantry data with the calibration parameters.</p>
 </div>
-<p>We will use the measurement <code class="docutils literal notranslate"><span class="pre">2025-04-09</span></code> (located in the <code class="docutils literal notranslate"><span class="pre">calibration/measurements/2025-04-09/</span></code> directory of the repository) to explain how to use the scripts. To execute the code it is recommended to change the working directory to the measurement directory:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>calibration/measurements/2025-04-09/
-</pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The error analysis and calibration scripts are located in the <code class="docutils literal notranslate"><span class="pre">calibration/src/</span></code> directory of the repository. The commands shown below are run from this directory.</p>
 </div>
-<p>This way the scripts will be able to find the data files without needing to specify them by command line arguments.</p>
+<p>We will use the measurement <code class="docutils literal notranslate"><span class="pre">2025-04-09</span></code> (located in the <code class="docutils literal notranslate"><span class="pre">calibration/measurements/2025-04-09/</span></code> directory of the repository) to explain the code functionality. By default the error analysis and calibration scripts use the files of this measurement (<code class="docutils literal notranslate"><span class="pre">take_gantry.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">take_optitrack.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">config.json</span></code>, and <code class="docutils literal notranslate"><span class="pre">calibration.json</span></code>). The only exception is the <code class="docutils literal notranslate"><span class="pre">run_calibration.py</span></code> script, which writes the calibration file. By default, it looks for the files in the working directory (see the Run the calibration section below).</p>
+<p>The default paths of the measurement files used by the scripts are defined in <code class="docutils literal notranslate"><span class="pre">defaults.py</span></code>. To use the files of another measurement, specify them by command line arguments (run a script with <code class="docutils literal notranslate"><span class="pre">--help</span></code> to see its arguments).</p>
 <section id="raw-gantry-and-optitrack-path-visualization">
 <h2><span class="section-number">4.3.1. </span>Raw Gantry and OptiTrack Path Visualization<a class="headerlink" href="#raw-gantry-and-optitrack-path-visualization" title="Link to this heading">¶</a></h2>
 <p>The raw gantry and OptiTrack data can be visualized using the <code class="docutils literal notranslate"><span class="pre">plot_movement_gantry.py</span></code> and <code class="docutils literal notranslate"><span class="pre">plot_movement_optitrack.py</span></code> scripts, respectively. For example, to visualize the OptiTrack data, run:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>../../src/plot_movement_optitrack.py
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>plot_movement_optitrack.py
 </pre></div>
 </div>
 <p>It will open a window with the OptiTrack data visualization. <a class="reference internal" href="#fig-plot-movement-optitrack"><span class="std std-numref">Fig. 35</span></a> below shows the OptiTrack data visualization.</p>
@@ -314,102 +315,139 @@ i/o: Jump to start/end
 <h2><span class="section-number">4.3.2. </span>Calibration Configuration<a class="headerlink" href="#calibration-configuration" title="Link to this heading">¶</a></h2>
 <p>Before running the calibration script, you need to create a JSON configuration file, by default named <code class="docutils literal notranslate"><span class="pre">config.json</span></code>. The configuration file defines the calibration parameters, data processing options, and analysis settings. The configuration format follows the structure defined in the <code class="docutils literal notranslate"><span class="pre">CalibrationConfig</span></code> class in <code class="docutils literal notranslate"><span class="pre">data.py</span></code>, allowing you to customize:</p>
 <ul class="simple">
-<li><p>Alignment parameters and optimization settings</p></li>
-<li><p>Correction (calibration) parameters and methods</p></li>
+<li><p>Alignment parameters</p></li>
+<li><p>Correction parameters</p></li>
 <li><p>Frame skipping ranges for excluding poor tracking data</p></li>
-<li><p>Optimization tolerances and display options</p></li>
 </ul>
 <p>The contents of the configuration file used for the <code class="docutils literal notranslate"><span class="pre">2025-04-09</span></code> measurement are the following:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;alignment&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;init_params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">2500</span><span class="p">,</span><span class="w"> </span><span class="mi">2500</span><span class="p">,</span><span class="w"> </span><span class="mi">-2500</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">-1.5707963267948966</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;max_rotation&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.098174770424681</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;rotation_center&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">2500</span><span class="p">,</span><span class="w"> </span><span class="mi">2500</span><span class="p">,</span><span class="w"> </span><span class="mi">-750</span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;optimization&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;method&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Powell&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;tolerance&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;display&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="nt">"alignment"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"init_time_offset"</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"minimize_options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"brent"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"tolerance"</span><span class="p">:</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;calibration&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;enabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;optimization&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;method&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Powell&quot;</span><span class="p">,</span><span class="w"> </span>
-<span class="w">      </span><span class="nt">&quot;tolerance&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;display&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="nt">"correction"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"degree"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"reject_samples"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"sigma"</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"margin_s"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"iterations"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"skip_samples"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"ranges"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">3500</span><span class="p">]</span>
+<span class="w">      </span><span class="p">]</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;skip_frames&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;enabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;ranges&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">      </span><span class="p">[</span><span class="mi">8800</span><span class="p">,</span><span class="w"> </span><span class="mi">9200</span><span class="p">],</span>
-<span class="w">      </span><span class="p">[</span><span class="mi">28750</span><span class="p">,</span><span class="w"> </span><span class="mi">29550</span><span class="p">],</span>
-<span class="w">      </span><span class="p">[</span><span class="mi">55900</span><span class="p">,</span><span class="w"> </span><span class="mi">56050</span><span class="p">],</span>
-<span class="w">      </span><span class="p">[</span><span class="mi">57870</span><span class="p">,</span><span class="w"> </span><span class="mi">58000</span><span class="p">]</span>
-<span class="w">    </span><span class="p">]</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 <p>Some important considerations:</p>
 <ul>
-<li><p>The initialization parameters in the <code class="docutils literal notranslate"><span class="pre">init_params</span></code> field of the <code class="docutils literal notranslate"><span class="pre">alignment</span></code> section are the initial values for the optimization of the calibration alignment step. If not specified, default values of 0 are used. The parameters are the following, in the order they are used in the optimization (see the <code class="docutils literal notranslate"><span class="pre">get_processed_data</span></code> function in the <code class="docutils literal notranslate"><span class="pre">data.py</span></code> file):</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">x_shift</span></code>: Translation along the x-axis in mm</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">y_shift</span></code>: Translation along the y-axis in mm</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">z_shift</span></code>: Translation along the z-axis in mm</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">x_rotation</span></code>: Rotation around the x-axis in radians</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">y_rotation</span></code>: Rotation around the y-axis in radians</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">z_rotation</span></code>: Rotation around the z-axis in radians</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">time_shift</span></code>: Time shift in seconds</p></li>
-</ul>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">init_time_offset</span></code> field of the <code class="docutils literal notranslate"><span class="pre">alignment</span></code> section is the initial value, in seconds, of the time shift between OptiTrack and the gantry. If not specified, 0 is used.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p>These parameters may need to be set manually for the optimization to converge to the optimal value.</p>
+<p>The initial time offset may need to be set manually to a value close to the real time shift for the optimization to converge to the optimal value, otherwise it may result in a local minimum.</p>
 </div>
 </li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">max_rotation</span></code> parameter is the maximum rotation allowed in the optimization for all axes. If not specified or if this value is too large the optimization may not converge to the optimal value.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">skip_frames</span></code> parameter is a list of frame ranges to skip. The frame ranges are defined as a list of tuples, where each tuple contains the start and end frame of the range. The frame ranges are used to exclude frames with poor tracking quality.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">degree</span></code> parameter of the <code class="docutils literal notranslate"><span class="pre">correction</span></code> section is the highest power of the x, y, and z coordinates in the correction transformation (see the Correction step in <a class="reference internal" href="02_calibration.html#sec-calibration-process"><span class="std std-ref">Calibration Process</span></a>). If not specified, <code class="docutils literal notranslate"><span class="pre">[2,</span> <span class="pre">2,</span> <span class="pre">1]</span></code> is used. The same degree is used to reject samples.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">reject_samples</span></code> section of the <code class="docutils literal notranslate"><span class="pre">correction</span></code> discards the samples in which OptiTrack did not track the rigid body properly, whose recorded position is therefore wrong. They are found through the residual of the correction model: the model is fitted, and every sample whose 3D residual exceeds <code class="docutils literal notranslate"><span class="pre">sigma</span></code> robust standard deviations from the median is rejected, together with the <code class="docutils literal notranslate"><span class="pre">margin_s</span></code> seconds on either side of it, which covers the ramps at the edges of a dropout. The fit is then repeated, <code class="docutils literal notranslate"><span class="pre">iterations</span></code> times in total.</p>
+<p>The spread is measured with the <a class="reference external" href="https://en.wikipedia.org/wiki/Median_absolute_deviation">median absolute deviation</a> rather than with the standard deviation, because the standard deviation is itself inflated by the very samples we are looking for, which raises the threshold until they pass it. The MAD is scaled by 1.4826 so that it matches the standard deviation for Gaussian data and <code class="docutils literal notranslate"><span class="pre">sigma</span></code> keeps its usual meaning.</p>
+</li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">skip_samples</span></code> section of the <code class="docutils literal notranslate"><span class="pre">correction</span></code> is a list of sample ranges to exclude by hand, given as tuples with the first and last index of each range. It is superseded by <code class="docutils literal notranslate"><span class="pre">reject_samples</span></code> and disabled by default, and remains for captures that need a specific interval out.</p></li>
+<li><p>Samples removed by either mechanism are dropped from the returned data as well, so the statistics and the figures are computed over the same samples as the fit.</p></li>
 </ul>
 </section>
-<section id="run-the-calibration">
-<h2><span class="section-number">4.3.3. </span>Run the Calibration<a class="headerlink" href="#run-the-calibration" title="Link to this heading">¶</a></h2>
-<p>To execute the calibration execute the <code class="docutils literal notranslate"><span class="pre">run_calibration.py</span></code> script:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>../../src/run_calibration.py
+<section id="sec-run-calibration">
+<span id="run-the-calibration"></span><h2><span class="section-number">4.3.3. </span>Run the Calibration<a class="headerlink" href="#sec-run-calibration" title="Link to this heading">¶</a></h2>
+<p>To execute the calibration execute the <code class="docutils literal notranslate"><span class="pre">run_calibration.py</span></code> script from the measurement directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>../measurements/2025-04-09/
+python<span class="w"> </span>../../src/run_calibration.py
 </pre></div>
 </div>
-<p>When you run the calibration script, the computed parameters (both alignment and correction) are saved in a <code class="docutils literal notranslate"><span class="pre">calibration.json</span></code> file, which is then used by the plotting and analysis scripts.</p>
+<p>By default, <code class="docutils literal notranslate"><span class="pre">run_calibration.py</span></code> reads the data and configuration files from the working directory and saves the alignment and correction parameters in a <code class="docutils literal notranslate"><span class="pre">calibration.json</span></code> file in the working directory. If the calibration file already exists, the script asks for confirmation before running the calibration again.</p>
+<p>The calibration file holds the alignment parameters and the correction parameters. The former are the time shift <code class="docutils literal notranslate"><span class="pre">time_offset</span></code>, in seconds, the <code class="docutils literal notranslate"><span class="pre">rotation</span></code> angles about the x, y and z axes, in radians, and the <code class="docutils literal notranslate"><span class="pre">translation</span></code>, in millimeters. The latter are the vector <code class="docutils literal notranslate"><span class="pre">c</span></code> and the list <code class="docutils literal notranslate"><span class="pre">A</span></code> of the matrices of the correction transformation, one per power, so the degree of the transformation is the number of matrices.</p>
 <p>The contents of the calibration file used for the <code class="docutils literal notranslate"><span class="pre">2025-04-09</span></code> measurement are the following:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;alignment&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="mf">2569.064951390571</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">2431.945890597083</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">-2445.8453677141842</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">0.01621568645263669</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">-0.0019764080563279946</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">-1.627993124493423</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">48.529188401692736</span>
-<span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">&quot;correction&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="mf">0.9990369632649009</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">-0.0023705036806220222</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">-0.0010354716462371396</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">0.003519113620152516</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">1.0024657909515957</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">-0.004752129098771147</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">0.012339767658019774</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">0.003979069253835251</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">1.0001914458552963</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">2.205888871025789e-7</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">3.122118199676554e-7</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">2.3016495733564933e-7</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">-8.883515393297157e-7</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">-4.6904454317380076e-8</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">9.733292477941651e-7</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">9.648396195409736</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">0.8905471886524144</span><span class="p">,</span>
-<span class="w">    </span><span class="mf">4.555186849749805</span>
-<span class="w">  </span><span class="p">]</span>
+<span class="w">  </span><span class="nt">"alignment"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"time_offset"</span><span class="p">:</span><span class="w"> </span><span class="mf">48.527457312184524</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"rotation"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="mf">0.01617582728235245</span><span class="p">,</span>
+<span class="w">      </span><span class="mf">0.0018425559361148203</span><span class="p">,</span>
+<span class="w">      </span><span class="mf">-1.6280108535881137</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"translation"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="mf">2456.3507296139383</span><span class="p">,</span>
+<span class="w">      </span><span class="mf">2436.378890992471</span><span class="p">,</span>
+<span class="w">      </span><span class="mf">-2447.225815271697</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"correction"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"c"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="mf">8.468704125578851</span><span class="p">,</span>
+<span class="w">      </span><span class="mf">2.2214509447214588</span><span class="p">,</span>
+<span class="w">      </span><span class="mf">3.838349231714749</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"A"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">[</span>
+<span class="w">        </span><span class="p">[</span>
+<span class="w">          </span><span class="mf">1.0045314403332957</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">0.0006060828366739646</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">0.011902603690562468</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="p">[</span>
+<span class="w">          </span><span class="mf">-0.004710142900705389</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">1.001237521946603</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">0.0039015666802358017</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="p">[</span>
+<span class="w">          </span><span class="mf">0.0014726401230069788</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">-0.005976848978327256</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">1.0001358908033262</span>
+<span class="w">        </span><span class="p">]</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="p">[</span>
+<span class="w">        </span><span class="p">[</span>
+<span class="w">          </span><span class="mf">-2.2856715591980916e-6</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">4.970609252627938e-7</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">0.0</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="p">[</span>
+<span class="w">          </span><span class="mf">1.3732387582801378e-6</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">6.381111925065698e-7</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">0.0</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="p">[</span>
+<span class="w">          </span><span class="mf">-9.169289307488535e-7</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">1.460611529997568e-6</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">0.0</span>
+<span class="w">        </span><span class="p">]</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="p">[</span>
+<span class="w">        </span><span class="p">[</span>
+<span class="w">          </span><span class="mf">3.088439507172301e-10</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">-1.7269061732805576e-10</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">0.0</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="p">[</span>
+<span class="w">          </span><span class="mf">-1.3106977166940963e-10</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">-9.461375016614813e-11</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">0.0</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="p">[</span>
+<span class="w">          </span><span class="mf">1.4053891906949058e-10</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">-5.941468087431179e-11</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">0.0</span>
+<span class="w">        </span><span class="p">]</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -418,69 +456,82 @@ i/o: Jump to start/end
 <h2><span class="section-number">4.3.4. </span>Run the Parameters Validation<a class="headerlink" href="#run-the-parameters-validation" title="Link to this heading">¶</a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">check_params.py</span></code> script is used to validate the calibration parameters. As explained in the Parameters Validation section, it performs a Jacobian invertibility test and a bounds test.</p>
 <p>To run the validation execute the <code class="docutils literal notranslate"><span class="pre">check_params.py</span></code> script:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>../../src/check_params.py
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>check_params.py
 </pre></div>
 </div>
 <p>The script accepts the following parameters to customize the joints and axes bounds:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">--axis-min</span></code>: The minimum value of the X, Y, and Z axes.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--axis-max</span></code>: The maximum value of the X, Y, and Z axes.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--joint-min</span></code>: The minimum value of the X, Y, and Z joints.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--joint-max</span></code>: The maximum value of the X, Y, and Z joints.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--joints-min</span></code>: The minimum value of the X, Y, and Z joints.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--joints-max</span></code>: The maximum value of the X, Y, and Z joints.</p></li>
 </ul>
 </section>
 <section id="linuxcnc-configuration-for-the-calibxyzkins-module">
 <h2><span class="section-number">4.3.5. </span>LinuxCNC Configuration for the <code class="docutils literal notranslate"><span class="pre">calibxyzkins</span></code> module<a class="headerlink" href="#linuxcnc-configuration-for-the-calibxyzkins-module" title="Link to this heading">¶</a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">calibxyzkins</span></code> module included in this project can be used to calibrate the gantry robot with the correction parameters obtained from the calibration process. To use the module, its HAL parameters must be set properly. These parameters can be generated using the <code class="docutils literal notranslate"><span class="pre">print_calibxyzkins_config.py</span></code> script:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>../../src/print_calibxyzkins_config.py
+<p>The <code class="docutils literal notranslate"><span class="pre">calibxyzkins</span></code> module included in this project can be used to calibrate the gantry robot with the correction parameters obtained from the calibration process (see <a class="reference internal" href="../05_calibxyzkins_module/00_index.html#sec-calibxyzkins-module"><span class="std std-ref">calibxyzkins - Calibrated XYZ Kinematics Module for LinuxCNC</span></a>). To use the module, its HAL parameters must be set properly. These parameters can be generated using the <code class="docutils literal notranslate"><span class="pre">print_calibxyzkins_config.py</span></code> script:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>print_calibxyzkins_config.py
 </pre></div>
 </div>
-<p>Which will output the following HAL configuration:</p>
-<div class="highlight-hal notranslate"><div class="highlight"><pre><span></span><span class="c"># Calibration matrix A</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a.xx</span> <span class="mf">0.9990369633</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a.xy</span> <span class="mf">0.00351911362</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a.xz</span> <span class="mf">0.01233976766</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a.yx</span> <span class="mf">-0.002370503681</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a.yy</span> <span class="mf">1.002465791</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a.yz</span> <span class="mf">0.003979069254</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a.zx</span> <span class="mf">-0.001035471646</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a.zy</span> <span class="mf">-0.004752129099</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a.zz</span> <span class="mf">1.000191446</span>
+<p>The script outputs the HAL parameters of the calibration matrices <span class="math notranslate nohighlight">\(\mathbf{A}_1\)</span> to <span class="math notranslate nohighlight">\(\mathbf{A}_n\)</span> and of the vector <span class="math notranslate nohighlight">\(\mathbf{c}\)</span>, with <span class="math notranslate nohighlight">\(n\)</span> the degree of the correction model. For the calibration file of the <code class="docutils literal notranslate"><span class="pre">2025-04-09</span></code> measurement, of degree three, it outputs the following HAL configuration:</p>
+<div class="highlight-hal notranslate"><div class="highlight"><pre><span></span><span class="c"># Load the calibxyzkins module with degree=3</span>
 
-<span class="c"># Calibration matrix B</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-b.xx</span> <span class="mf">2.205888871e-07</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-b.xy</span> <span class="mf">-8.883515393e-07</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-b.xz</span> <span class="mi">0</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-b.yx</span> <span class="mf">3.1221182e-07</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-b.yy</span> <span class="mf">-4.690445432e-08</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-b.yz</span> <span class="mi">0</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-b.zx</span> <span class="mf">2.301649573e-07</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-b.zy</span> <span class="mf">9.733292478e-07</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-b.zz</span> <span class="mi">0</span>
+<span class="c"># Calibration matrix A1</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a1.xx</span> <span class="mf">1.00453144</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a1.xy</span> <span class="mf">0.0006060828367</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a1.xz</span> <span class="mf">0.01190260369</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a1.yx</span> <span class="mf">-0.004710142901</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a1.yy</span> <span class="mf">1.001237522</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a1.yz</span> <span class="mf">0.00390156668</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a1.zx</span> <span class="mf">0.001472640123</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a1.zy</span> <span class="mf">-0.005976848978</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a1.zz</span> <span class="mf">1.000135891</span>
 
-<span class="c"># Calibration vector C</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-c.x</span> <span class="mf">9.648396195</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-c.y</span> <span class="mf">0.8905471887</span>
-<span class="k">setp</span> <span class="nv">calibxyzkins.calib-c.z</span> <span class="mf">4.55518685</span>
+<span class="c"># Calibration matrix A2</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a2.xx</span> <span class="mf">-2.285671559e-06</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a2.xy</span> <span class="mf">4.970609253e-07</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a2.xz</span> <span class="mi">0</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a2.yx</span> <span class="mf">1.373238758e-06</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a2.yy</span> <span class="mf">6.381111925e-07</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a2.yz</span> <span class="mi">0</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a2.zx</span> <span class="mf">-9.169289307e-07</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a2.zy</span> <span class="mf">1.46061153e-06</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a2.zz</span> <span class="mi">0</span>
+
+<span class="c"># Calibration matrix A3</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a3.xx</span> <span class="mf">3.088439507e-10</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a3.xy</span> <span class="mf">-1.726906173e-10</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a3.xz</span> <span class="mi">0</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a3.yx</span> <span class="mf">-1.310697717e-10</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a3.yy</span> <span class="mf">-9.461375017e-11</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a3.yz</span> <span class="mi">0</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a3.zx</span> <span class="mf">1.405389191e-10</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a3.zy</span> <span class="mf">-5.941468087e-11</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-a3.zz</span> <span class="mi">0</span>
+
+<span class="c"># Calibration vector c</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-c.x</span> <span class="mf">8.468704126</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-c.y</span> <span class="mf">2.221450945</span>
+<span class="k">setp</span> <span class="nv">calibxyzkins.calib-c.z</span> <span class="mf">3.838349232</span>
 </pre></div>
 </div>
 </section>
-<section id="gantry-and-calibrated-optitrack-path-visualization">
-<h2><span class="section-number">4.3.6. </span>Gantry and Calibrated OptiTrack Path Visualization<a class="headerlink" href="#gantry-and-calibrated-optitrack-path-visualization" title="Link to this heading">¶</a></h2>
-<p>The gantry and calibrated OptiTrack path can be visualized using the <code class="docutils literal notranslate"><span class="pre">plot_movement.py</span></code> script:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>../../src/plot_movement.py
+<section id="corrected-gantry-and-optitrack-path-visualization">
+<h2><span class="section-number">4.3.6. </span>Corrected Gantry and OptiTrack Path Visualization<a class="headerlink" href="#corrected-gantry-and-optitrack-path-visualization" title="Link to this heading">¶</a></h2>
+<p>The corrected gantry path and the aligned OptiTrack path can be visualized using the <code class="docutils literal notranslate"><span class="pre">plot_movement.py</span></code> script:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>plot_movement.py
 </pre></div>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The script accepts the <code class="docutils literal notranslate"><span class="pre">--no-correct</span></code> flag to show the OptiTrack position without applying the correction transformation.</p>
+<p>The script accepts the <code class="docutils literal notranslate"><span class="pre">--no-correct</span></code> flag to show the gantry position without applying the correction transformation.</p>
 </div>
-<p><a class="reference internal" href="#fig-plot-movement"><span class="std std-numref">Fig. 36</span></a> below shows the gantry and OptiTrack path visualization.</p>
+<p><a class="reference internal" href="#fig-plot-movement"><span class="std std-numref">Fig. 36</span></a> below shows the corrected gantry and OptiTrack path visualization.</p>
 <figure class="align-default" id="fig-plot-movement">
 <a class="reference internal image-reference" href="../../_images/plot_movement.png"><img alt="../../_images/plot_movement.png" src="../../_images/plot_movement.png" style="width: 600px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 36 </span><span class="caption-text">Gantry and calibrated OptiTrack path visualization. The error between the corrected OptiTrack trajectory and the reference gantry data is also shown.</span><a class="headerlink" href="#fig-plot-movement" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 36 </span><span class="caption-text">Corrected gantry and aligned OptiTrack path visualization. The errors between the aligned OptiTrack trajectory and the gantry trajectory, with and without the correction, are also shown.</span><a class="headerlink" href="#fig-plot-movement" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>As in the case of the raw data visualization scripts, you can use the keyboard to control the playback of the data.</p>
@@ -488,56 +539,56 @@ i/o: Jump to start/end
 <section id="plot-positioning-errors-over-time">
 <h2><span class="section-number">4.3.7. </span>Plot Positioning Errors Over Time<a class="headerlink" href="#plot-positioning-errors-over-time" title="Link to this heading">¶</a></h2>
 <p>The positioning errors between gantry and OptiTrack data over time can be plotted using the <code class="docutils literal notranslate"><span class="pre">plot_errors.py</span></code> script:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>../../src/plot_errors.py
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>plot_errors.py
 </pre></div>
 </div>
-<p>The script accepts the option <code class="docutils literal notranslate"><span class="pre">--time-unit</span></code> to specify the time unit of the x-axis. The available options are <code class="docutils literal notranslate"><span class="pre">s</span></code> (seconds) and <code class="docutils literal notranslate"><span class="pre">frames</span></code>. The default is <code class="docutils literal notranslate"><span class="pre">s</span></code> (seconds). The <code class="docutils literal notranslate"><span class="pre">frames</span></code> options can be used to check the ranges of frames with poor tracking quality, then they can be skipped by setting them in the configuration file.</p>
-<p>The script also accepts the <code class="docutils literal notranslate"><span class="pre">--no-correct</span></code> flag to show the OptiTrack position without applying the correction transformation.</p>
-<p><a class="reference internal" href="#fig-plot-errors-no-correct"><span class="std std-numref">Fig. 37</span></a> below shows the positioning errors over time with the <code class="docutils literal notranslate"><span class="pre">--no-correct</span></code> flag, i.e., without applying the correction transformation to the OptiTrack position.</p>
+<p>The script accepts the option <code class="docutils literal notranslate"><span class="pre">--time-unit</span></code> to specify the unit of the x-axis, which can be <code class="docutils literal notranslate"><span class="pre">s</span></code> (seconds) or <code class="docutils literal notranslate"><span class="pre">samples</span></code>. The default is <code class="docutils literal notranslate"><span class="pre">s</span></code> (seconds). The <code class="docutils literal notranslate"><span class="pre">samples</span></code> option can be used to check the ranges of samples with poor tracking quality, which can then be skipped by setting them in the <code class="docutils literal notranslate"><span class="pre">skip_samples</span></code> ranges of the configuration file.</p>
+<p>The script also accepts the <code class="docutils literal notranslate"><span class="pre">--no-correct</span></code> flag to show the gantry position without applying the correction transformation.</p>
+<p><a class="reference internal" href="#fig-plot-errors-no-correct"><span class="std std-numref">Fig. 37</span></a> below shows the positioning errors over time with the <code class="docutils literal notranslate"><span class="pre">--no-correct</span></code> flag, i.e., without applying the correction transformation to the gantry position.</p>
 <figure class="align-default" id="fig-plot-errors-no-correct">
 <a class="reference internal image-reference" href="../../_images/plot_errors_no_correct.png"><img alt="../../_images/plot_errors_no_correct.png" src="../../_images/plot_errors_no_correct.png" style="width: 600px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 37 </span><span class="caption-text">Positioning errors over time before calibration correction, showing systematic deviations between gantry and OptiTrack measurements.</span><a class="headerlink" href="#fig-plot-errors-no-correct" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 37 </span><span class="caption-text">Positioning errors over time before the calibration correction, showing systematic deviations between gantry and OptiTrack measurements.</span><a class="headerlink" href="#fig-plot-errors-no-correct" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<p><a class="reference internal" href="#fig-plot-errors"><span class="std std-numref">Fig. 38</span></a> below shows the positioning errors over time when applying the correction transformation to the OptiTrack position.</p>
+<p><a class="reference internal" href="#fig-plot-errors"><span class="std std-numref">Fig. 38</span></a> below shows the positioning errors over time when applying the correction transformation to the gantry position.</p>
 <figure class="align-default" id="fig-plot-errors">
 <a class="reference internal image-reference" href="../../_images/plot_errors.png"><img alt="../../_images/plot_errors.png" src="../../_images/plot_errors.png" style="width: 600px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 38 </span><span class="caption-text">Positioning errors over time after calibration correction, demonstrating significant reduction in systematic positioning errors.</span><a class="headerlink" href="#fig-plot-errors" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 38 </span><span class="caption-text">Positioning errors over time after the calibration correction.</span><a class="headerlink" href="#fig-plot-errors" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
-<section id="plot-positioning-errors-scatter">
-<span id="sec-plot-errors-scatter"></span><h2><span class="section-number">4.3.8. </span>Plot Positioning Errors Scatter<a class="headerlink" href="#plot-positioning-errors-scatter" title="Link to this heading">¶</a></h2>
+<section id="sec-plot-errors-scatter">
+<span id="plot-positioning-errors-scatter"></span><h2><span class="section-number">4.3.8. </span>Plot Positioning Errors Scatter<a class="headerlink" href="#sec-plot-errors-scatter" title="Link to this heading">¶</a></h2>
 <p>Positioning errors scatter plots between gantry and OptiTrack data can be plotted using the <code class="docutils literal notranslate"><span class="pre">plot_errors_scatter.py</span></code> script:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>../../src/plot_errors_scatter.py
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>plot_errors_scatter.py
 </pre></div>
 </div>
-<p>The script also accepts the <code class="docutils literal notranslate"><span class="pre">--no-correct</span></code> flag to show the OptiTrack position without applying the correction transformation.</p>
-<p><a class="reference internal" href="#fig-plot-errors-scatter-no-correct"><span class="std std-numref">Fig. 39</span></a> below shows the positioning errors scatter plots with the <code class="docutils literal notranslate"><span class="pre">--no-correct</span></code> flag, i.e., without applying the correction transformation to the OptiTrack position.</p>
+<p>The script also accepts the <code class="docutils literal notranslate"><span class="pre">--no-correct</span></code> flag to show the gantry position without applying the correction transformation.</p>
+<p><a class="reference internal" href="#fig-plot-errors-scatter-no-correct"><span class="std std-numref">Fig. 39</span></a> below shows the positioning errors scatter plots with the <code class="docutils literal notranslate"><span class="pre">--no-correct</span></code> flag, i.e., without applying the correction transformation to the gantry position.</p>
 <figure class="align-default" id="fig-plot-errors-scatter-no-correct">
 <a class="reference internal image-reference" href="../../_images/plot_errors_scatter_no_correct.png"><img alt="../../_images/plot_errors_scatter_no_correct.png" src="../../_images/plot_errors_scatter_no_correct.png" style="width: 600px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 39 </span><span class="caption-text">Positioning errors scatter plots before calibration correction, revealing systematic patterns in positioning deviations across the workspace.</span><a class="headerlink" href="#fig-plot-errors-scatter-no-correct" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 39 </span><span class="caption-text">Positioning errors scatter plots before the calibration correction, revealing systematic patterns in positioning deviations across the workspace.</span><a class="headerlink" href="#fig-plot-errors-scatter-no-correct" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<p><a class="reference internal" href="#fig-plot-errors-scatter"><span class="std std-numref">Fig. 40</span></a> below shows the positioning errors scatter plots when applying the correction transformation to the OptiTrack position.</p>
+<p><a class="reference internal" href="#fig-plot-errors-scatter"><span class="std std-numref">Fig. 40</span></a> below shows the positioning errors scatter plots when applying the correction transformation to the gantry position.</p>
 <figure class="align-default" id="fig-plot-errors-scatter">
 <a class="reference internal image-reference" href="../../_images/plot_errors_scatter.png"><img alt="../../_images/plot_errors_scatter.png" src="../../_images/plot_errors_scatter.png" style="width: 600px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 40 </span><span class="caption-text">Positioning errors scatter plots after calibration correction, showing the elimination of systematic error patterns.</span><a class="headerlink" href="#fig-plot-errors-scatter" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 40 </span><span class="caption-text">Positioning errors scatter plots after the calibration correction.</span><a class="headerlink" href="#fig-plot-errors-scatter" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
 <section id="plot-positioning-errors-probability-distributions">
 <h2><span class="section-number">4.3.9. </span>Plot Positioning Errors Probability Distributions<a class="headerlink" href="#plot-positioning-errors-probability-distributions" title="Link to this heading">¶</a></h2>
 <p>The positioning errors probability distribution can be plotted using the <code class="docutils literal notranslate"><span class="pre">plot_errors_probability.py</span></code> script:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>../../src/plot_errors_probability.py
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>plot_errors_probability.py
 </pre></div>
 </div>
 <p>By default the script plots the probability distribution of the positioning errors for the x, y, and z axes. <a class="reference internal" href="#fig-plot-errors-probability"><span class="std std-numref">Fig. 41</span></a> below shows the obtained probability distributions.</p>
@@ -545,7 +596,7 @@ i/o: Jump to start/end
 <a class="reference internal image-reference" href="../../_images/plot_errors_probability.png"><img alt="../../_images/plot_errors_probability.png" src="../../_images/plot_errors_probability.png" style="width: 600px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 41 </span><span class="caption-text">Positioning errors probability distributions showing the statistical distribution of positioning errors after calibration for each axis.</span><a class="headerlink" href="#fig-plot-errors-probability" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 41 </span><span class="caption-text">Positioning errors probability distributions, before and after the calibration correction, for each axis and for the absolute error.</span><a class="headerlink" href="#fig-plot-errors-probability" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>The script accepts the <code class="docutils literal notranslate"><span class="pre">--cumulative</span></code> flag to plot the cumulative distribution function of the positioning errors. <a class="reference internal" href="#fig-plot-errors-probability-cumulative"><span class="std std-numref">Fig. 42</span></a> below shows the cumulative distribution function of the positioning errors for the x, y, and z axes.</p>
@@ -588,13 +639,13 @@ i/o: Jump to start/end
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2000–2022 LinuxCNC.org; 2025 Tomás Domínguez Bolaño, Valentín Barral Vales, Carlos José Escudero Cascón, and José Antonio García Naya (CITIC Research Center, University of A Coruña, Spain)
+                Copyright &#169; 2000–2022 LinuxCNC.org; 2026 Tomás Domínguez Bolaño, Valentín Barral Vales, Carlos José Escudero Cascón, and José Antonio García Naya (CITIC Research Center, University of A Coruña, Spain)
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Nov 26, 2025</div>
+              Last updated on Dec 10, 2026</div>
           </div>
           <div class="right-details">
             
@@ -618,12 +669,12 @@ i/o: Jump to start/end
 <li><a class="reference internal" href="#">4.3. Usage</a><ul>
 <li><a class="reference internal" href="#raw-gantry-and-optitrack-path-visualization">4.3.1. Raw Gantry and OptiTrack Path Visualization</a></li>
 <li><a class="reference internal" href="#calibration-configuration">4.3.2. Calibration Configuration</a></li>
-<li><a class="reference internal" href="#run-the-calibration">4.3.3. Run the Calibration</a></li>
+<li><a class="reference internal" href="#sec-run-calibration">4.3.3. Run the Calibration</a></li>
 <li><a class="reference internal" href="#run-the-parameters-validation">4.3.4. Run the Parameters Validation</a></li>
 <li><a class="reference internal" href="#linuxcnc-configuration-for-the-calibxyzkins-module">4.3.5. LinuxCNC Configuration for the <code class="docutils literal notranslate"><span class="pre">calibxyzkins</span></code> module</a></li>
-<li><a class="reference internal" href="#gantry-and-calibrated-optitrack-path-visualization">4.3.6. Gantry and Calibrated OptiTrack Path Visualization</a></li>
+<li><a class="reference internal" href="#corrected-gantry-and-optitrack-path-visualization">4.3.6. Corrected Gantry and OptiTrack Path Visualization</a></li>
 <li><a class="reference internal" href="#plot-positioning-errors-over-time">4.3.7. Plot Positioning Errors Over Time</a></li>
-<li><a class="reference internal" href="#plot-positioning-errors-scatter">4.3.8. Plot Positioning Errors Scatter</a></li>
+<li><a class="reference internal" href="#sec-plot-errors-scatter">4.3.8. Plot Positioning Errors Scatter</a></li>
 <li><a class="reference internal" href="#plot-positioning-errors-probability-distributions">4.3.9. Plot Positioning Errors Probability Distributions</a></li>
 </ul>
 </li>
@@ -637,10 +688,12 @@ i/o: Jump to start/end
     </aside>
   </div>
 </div><script src="../../_static/documentation_options.js?v=5929fcd5"></script>
-    <script src="../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     </body>
 </html>

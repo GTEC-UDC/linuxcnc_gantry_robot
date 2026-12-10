@@ -6,10 +6,10 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="2.4. “Communication” Page" href="04_communication_page.html"><link rel="prev" title="2.2. “Motor” Page" href="02_motor_page.html">
         <link rel="prefetch" href="../../_static/logo_udc_gtec_citic.svg" as="image">
 
-    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>2.3. “Axis” Page - LinuxCNC Gantry Robot System</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=4e80d089" />
@@ -272,8 +272,8 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section class="tex2jax_ignore mathjax_ignore" id="axis-page">
-<span id="sec-page-axis"></span><h1><span class="section-number">2.3. </span>“Axis” Page<a class="headerlink" href="#axis-page" title="Link to this heading">¶</a></h1>
+          <section class="tex2jax_ignore mathjax_ignore" id="sec-page-axis">
+<span id="axis-page"></span><h1><span class="section-number">2.3. </span>“Axis” Page<a class="headerlink" href="#sec-page-axis" title="Link to this heading">¶</a></h1>
 <p>The “Axis” configuration page is shown below in <a class="reference internal" href="#fig-conf-x1-axis"><span class="std std-numref">Fig. 8</span></a>. The parameters use the units established on the initial configuration page (see <a class="reference internal" href="01_start_page.html#sec-conf-start"><span class="std std-numref">Section 2.1</span></a>); thus, position parameters are in millimeters (mm), speed parameters in millimeters per second (mm/s), and acceleration parameters in millimeters per second squared (mm/s<sup>2</sup>). The various options available on this page and their settings for our gantry robot configuration are described in the following sections.</p>
 <figure class="align-default" id="fig-conf-x1-axis">
 <img alt="../../_images/03-axis.png" src="../../_images/03-axis.png" />
@@ -415,8 +415,8 @@
 </li>
 </ul>
 </section>
-<section id="motion-limits">
-<span id="sec-axis-motion-limits"></span><h2><span class="section-number">2.3.3. </span>Motion Limits<a class="headerlink" href="#motion-limits" title="Link to this heading">¶</a></h2>
+<section id="sec-axis-motion-limits">
+<span id="motion-limits"></span><h2><span class="section-number">2.3.3. </span>Motion Limits<a class="headerlink" href="#sec-axis-motion-limits" title="Link to this heading">¶</a></h2>
 <p>This section includes the following parameters:</p>
 <ul>
 <li><p><strong>Max. Velocity (mm/s)</strong>: This sets the maximum motor speed. It functions as a limit for the movement programming modes available on the “Drive Profile” page (see <a class="reference internal" href="06_drive_profile_page.html#sec-page-drive-profile"><span class="std std-numref">Section 2.6</span></a>). For the stepper motor (Z), speed will be controlled by the step signal received by the controller. For the brushless motors (X1, X2, Y), the maximum speed will be set on the “Drive Profile” page, with a value not exceeding that set here. In our gantry robot setup, we have configured the following values:</p>
@@ -437,7 +437,7 @@
 <li><p><strong>Stepper motor (Z)</strong>: 3200 mm/s<sup>2</sup></p></li>
 </ul>
 </li>
-<li><p><strong>S-Curve (%)</strong>: This parameter allows control over the rate of change of acceleration, known as “jerk” <span id="id1">[<a class="reference internal" href="../../bibliography.html#id3" title="Wikipedia contributors. Proportional-integral-derivative controller — Wikipedia, the free encyclopedia. 2023. URL: https://en.wikipedia.org/w/index.php?title=Proportional%E2%80%93integral%E2%80%93derivative_controller&amp;oldid=1178778094 (visited on 2023-10-06).">Wikipediacontributors23b</a>]</span>. It can be adjusted between 0% and 100% to control the smoothness of acceleration and deceleration transitions in motor movement. Lower values will result in abrupt changes in acceleration, leading to higher “jerk” levels and, consequently, less smooth movements that can induce unwanted vibrations and stress on the system. Conversely, higher values will reduce “jerk,” resulting in smoother acceleration and deceleration transitions, thereby minimizing vibrations and wear on both the motor and machinery.</p>
+<li><p><strong>S-Curve (%)</strong>: This parameter allows control over the rate of change of acceleration, known as “jerk” <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../bibliography.html#id3" title="Wikipedia contributors. Proportional-integral-derivative controller — Wikipedia, the free encyclopedia. 2023. URL: https://en.wikipedia.org/w/index.php?title=Proportional%E2%80%93integral%E2%80%93derivative_controller&amp;oldid=1178778094 (visited on 2023-10-06).">Wikipediacontributors23b</a>]</span>. It can be adjusted between 0% and 100% to control the smoothness of acceleration and deceleration transitions in motor movement. Lower values will result in abrupt changes in acceleration, leading to higher “jerk” levels and, consequently, less smooth movements that can induce unwanted vibrations and stress on the system. Conversely, higher values will reduce “jerk,” resulting in smoother acceleration and deceleration transitions, thereby minimizing vibrations and wear on both the motor and machinery.</p>
 <p>If an external controller (such as LinuxCNC) is to have full control over motor movement, this parameter should be set to 0%. In this configuration, any acceleration and deceleration smoothing within the motor controller itself is deactivated, allowing the external controller to directly manage the movement.</p>
 <p>However, LinuxCNC’s current motion controller does not have a “jerk” limitation and uses constant acceleration. It might be desirable to set this parameter to a value greater than 0% to limit “jerk” and prevent unwanted vibrations and stress on the system. However, this approach would increase tracking error within LinuxCNC. Therefore, if this option is to be set above 0%, a balance between movement smoothness and tracking precision must be found.</p>
 <p>In our gantry robot setup, we have set the parameter to 0%.</p>
@@ -468,8 +468,8 @@
 </li>
 </ul>
 </section>
-<section id="limit-switch">
-<span id="sec-limit-switch"></span><h2><span class="section-number">2.3.4. </span>Limit Switch<a class="headerlink" href="#limit-switch" title="Link to this heading">¶</a></h2>
+<section id="sec-limit-switch">
+<span id="limit-switch"></span><h2><span class="section-number">2.3.4. </span>Limit Switch<a class="headerlink" href="#sec-limit-switch" title="Link to this heading">¶</a></h2>
 <p>This section includes a “Position” parameter that allows for specifying the position and number of limit sensors used.</p>
 <p>In our gantry robot setup, the limit sensors are not connected to the controllers, they are only connected to the MESA 7I96S board, so limits are entirely managed by LinuxCNC. Therefore, we set the “Position” parameter to “None.”</p>
 </section>
@@ -482,8 +482,8 @@
 <li><p><strong>Offset (mm)</strong>: 0</p></li>
 </ul>
 </section>
-<section id="absolute-feedback">
-<span id="sec-axis-absolute-feedback"></span><h2><span class="section-number">2.3.6. </span>Absolute Feedback<a class="headerlink" href="#absolute-feedback" title="Link to this heading">¶</a></h2>
+<section id="sec-axis-absolute-feedback">
+<span id="absolute-feedback"></span><h2><span class="section-number">2.3.6. </span>Absolute Feedback<a class="headerlink" href="#sec-axis-absolute-feedback" title="Link to this heading">¶</a></h2>
 <p>The igus® dryve D1 controller has two analog inputs, AI 1 (Analog Input 1, input X4.1) and AI 2 (Analog Input 2, input X4.2). These are used to configure and control the target position or speed and the current position of the system, respectively. In our system, we will use analog input AI 1 to control the speed of the brushless motors (X1, X2, Y). Analog input AI 2 will not be used. For the stepper motor (Z), these inputs are not applicable, making this section relevant only for the brushless motors. Below are the parameters related to the analog inputs available in this section.</p>
 <ul>
 <li><p><strong>Parameters related to AI 1 (input X4.1)</strong>:</p>
@@ -564,13 +564,13 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2000–2022 LinuxCNC.org; 2025 Tomás Domínguez Bolaño, Valentín Barral Vales, Carlos José Escudero Cascón, and José Antonio García Naya (CITIC Research Center, University of A Coruña, Spain)
+                Copyright &#169; 2000–2022 LinuxCNC.org; 2026 Tomás Domínguez Bolaño, Valentín Barral Vales, Carlos José Escudero Cascón, and José Antonio García Naya (CITIC Research Center, University of A Coruña, Spain)
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Nov 26, 2025</div>
+              Last updated on Dec 10, 2026</div>
           </div>
           <div class="right-details">
             
@@ -594,10 +594,10 @@
 <li><a class="reference internal" href="#">2.3. “Axis” Page</a><ul>
 <li><a class="reference internal" href="#axis-configuration-summary">2.3.1. Axis Configuration Summary</a></li>
 <li><a class="reference internal" href="#axis">2.3.2. Axis</a></li>
-<li><a class="reference internal" href="#motion-limits">2.3.3. Motion Limits</a></li>
-<li><a class="reference internal" href="#limit-switch">2.3.4. Limit Switch</a></li>
+<li><a class="reference internal" href="#sec-axis-motion-limits">2.3.3. Motion Limits</a></li>
+<li><a class="reference internal" href="#sec-limit-switch">2.3.4. Limit Switch</a></li>
 <li><a class="reference internal" href="#reference">2.3.5. Reference</a></li>
-<li><a class="reference internal" href="#absolute-feedback">2.3.6. Absolute Feedback</a></li>
+<li><a class="reference internal" href="#sec-axis-absolute-feedback">2.3.6. Absolute Feedback</a></li>
 </ul>
 </li>
 </ul>
@@ -610,12 +610,12 @@
     </aside>
   </div>
 </div><script src="../../_static/documentation_options.js?v=5929fcd5"></script>
-    <script src="../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     </body>
 </html>

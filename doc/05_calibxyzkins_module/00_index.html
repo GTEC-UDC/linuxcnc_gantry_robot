@@ -6,10 +6,10 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="GNU Free Documentation License" href="../../fdl-1.3.html"><link rel="prev" title="4.3. Usage" href="../04_error_analysis_calibration/03_usage.html">
         <link rel="prefetch" href="../../_static/logo_udc_gtec_citic.svg" as="image">
 
-    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>5. calibxyzkins - Calibrated XYZ Kinematics Module for LinuxCNC - LinuxCNC Gantry Robot System</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=4e80d089" />
@@ -272,8 +272,8 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section class="tex2jax_ignore mathjax_ignore" id="calibxyzkins-calibrated-xyz-kinematics-module-for-linuxcnc">
-<span id="sec-calibxyzkins-module"></span><h1><span class="section-number">5. </span>calibxyzkins - Calibrated XYZ Kinematics Module for LinuxCNC<a class="headerlink" href="#calibxyzkins-calibrated-xyz-kinematics-module-for-linuxcnc" title="Link to this heading">¶</a></h1>
+          <section class="tex2jax_ignore mathjax_ignore" id="sec-calibxyzkins-module">
+<span id="calibxyzkins-calibrated-xyz-kinematics-module-for-linuxcnc"></span><h1><span class="section-number">5. </span>calibxyzkins - Calibrated XYZ Kinematics Module for LinuxCNC<a class="headerlink" href="#sec-calibxyzkins-module" title="Link to this heading">¶</a></h1>
 <p>The <code class="docutils literal notranslate"><span class="pre">calibxyzkins</span></code> module extends the standard LinuxCNC trivial kinematics module <code class="docutils literal notranslate"><span class="pre">trivkins</span></code> by applying a mathematical correction to compensate for systematic positioning errors in gantry robots and similar cartesian machines. This is particularly useful for correcting:</p>
 <ul class="simple">
 <li><p>Mechanical inaccuracies in manufacturing or assembly</p></li>
@@ -283,31 +283,44 @@
 </ul>
 <section id="coordinate-transformation">
 <h2><span class="section-number">5.1. </span>Coordinate Transformation<a class="headerlink" href="#coordinate-transformation" title="Link to this heading">¶</a></h2>
-<p>The module implements a coordinate transformation that corrects the relationship between joint positions and actual machine coordinates using both linear and quadratic terms:</p>
-<p><span class="math notranslate nohighlight">\([x', y', z']^T = A [x, y, z]^T + B [x^2, y^2, z^2]^T + C\)</span></p>
+<p>The module implements a coordinate transformation that corrects the relationship between joint positions and actual machine coordinates using a polynomial transformation of degree <span class="math notranslate nohighlight">\(n\)</span> without cross terms:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix}
+x' \\ y' \\ z'
+\end{bmatrix} =
+\mathbf{c} + \sum_{k=1}^{n} \mathbf{A}_k
+\begin{bmatrix}
+x^k \\ y^k \\ z^k
+\end{bmatrix}\end{split}\]</div>
+</div>
 <p>Where:</p>
 <ul class="simple">
-<li><p><span class="math notranslate nohighlight">\((\cdot)^T\)</span>: Transpose operator</p></li>
-<li><p><span class="math notranslate nohighlight">\(A\)</span>: 3×3 linear transformation matrix (scaling, rotation, shear, etc.)</p></li>
-<li><p><span class="math notranslate nohighlight">\(B\)</span>: 3×3 quadratic transformation matrix (corrects non-linear distortions)</p></li>
-<li><p><span class="math notranslate nohighlight">\(C\)</span>: 3×1 offset vector (constant position offset)</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{c}\)</span>: 3×1 offset vector (constant position offset)</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{A}_1\)</span>: 3×3 linear transformation matrix (scaling, rotation, shear, etc.)</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{A}_2, \dots, \mathbf{A}_n\)</span>: 3×3 matrices of the higher-order terms (correct non-linear distortions)</p></li>
 <li><p><span class="math notranslate nohighlight">\(x, y, z\)</span>: joint positions</p></li>
 <li><p><span class="math notranslate nohighlight">\(x', y', z'\)</span>: axes coordinates</p></li>
 </ul>
+<p>The degree <span class="math notranslate nohighlight">\(n\)</span> is set when the module is loaded, with the <code class="docutils literal notranslate"><span class="pre">degree</span></code> module parameter, and is 1 by default. A coordinate that needs a lower degree than <span class="math notranslate nohighlight">\(n\)</span> is handled by leaving at zero its column in the matrices of the higher powers.</p>
 <p>The default values of the parameters are:</p>
 <ul class="simple">
-<li><p><span class="math notranslate nohighlight">\(A\)</span>: 3x3 identity matrix</p></li>
-<li><p><span class="math notranslate nohighlight">\(B\)</span>: all zeros</p></li>
-<li><p><span class="math notranslate nohighlight">\(C\)</span>: all zeros</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{c}\)</span>: all zeros</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{A}_1\)</span>: 3x3 identity matrix</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{A}_2, \dots, \mathbf{A}_n\)</span>: all zeros</p></li>
 </ul>
 </section>
 <section id="installation">
 <h2><span class="section-number">5.2. </span>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h2>
-<p>Prerequisites:</p>
+<section id="prerequisites">
+<h3><span class="section-number">5.2.1. </span>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>LinuxCNC development environment</p></li>
 <li><p>Standard build tools (make, gcc)</p></li>
 </ul>
+</section>
+<section id="building">
+<h3><span class="section-number">5.2.2. </span>Building<a class="headerlink" href="#building" title="Link to this heading">¶</a></h3>
 <p>To build the module, run:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>linuxcnc/components/linuxcnc_calibrated_xyz_kins
 make
@@ -317,9 +330,10 @@ make
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>make<span class="w"> </span>install
 </pre></div>
 </div>
+</section>
 <section id="loading-the-module">
-<h3><span class="section-number">5.2.1. </span>Loading the Module<a class="headerlink" href="#loading-the-module" title="Link to this heading">¶</a></h3>
-<p>The module can be loaded as any other HAL component. Depending on the machine configuration, the <code class="docutils literal notranslate"><span class="pre">coordinates</span></code> and <code class="docutils literal notranslate"><span class="pre">kinstype</span></code> parameters can be used to specify the axis-to-joint mapping.</p>
+<h3><span class="section-number">5.2.3. </span>Loading the Module<a class="headerlink" href="#loading-the-module" title="Link to this heading">¶</a></h3>
+<p>The module can be loaded as any other HAL component.</p>
 <p>Examples:</p>
 <ul>
 <li><p>Basic usage (equivalent to <code class="docutils literal notranslate"><span class="pre">trivkins</span></code>):</p>
@@ -332,8 +346,8 @@ make
 </pre></div>
 </div>
 </li>
-<li><p>Gantry configuration with duplicated Y axis:</p>
-<div class="highlight-hal notranslate"><div class="highlight"><pre><span></span><span class="k">loadrt</span> <span class="nv">calibxyzkins</span> <span class="nv">coordinates</span><span class="o">=</span><span class="nv">xyyz</span> <span class="nv">kinstype</span><span class="o">=</span><span class="nv">B</span>
+<li><p>Gantry configuration with duplicated Y axis and a transformation of degree three:</p>
+<div class="highlight-hal notranslate"><div class="highlight"><pre><span></span><span class="k">loadrt</span> <span class="nv">calibxyzkins</span> <span class="nv">coordinates</span><span class="o">=</span><span class="nv">xyyz</span> <span class="nv">degree</span><span class="o">=</span><span class="mi">3</span>
 </pre></div>
 </div>
 </li>
@@ -342,59 +356,63 @@ make
 </section>
 <section id="module-parameters">
 <h2><span class="section-number">5.3. </span>Module Parameters<a class="headerlink" href="#module-parameters" title="Link to this heading">¶</a></h2>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">coordinates</span></code></p>
+<section id="coordinates">
+<h3><span class="section-number">5.3.1. </span><code class="docutils literal notranslate"><span class="pre">coordinates</span></code><a class="headerlink" href="#coordinates" title="Link to this heading">¶</a></h3>
 <p>Specifies the axis-to-joint mapping, as in <code class="docutils literal notranslate"><span class="pre">trivkins</span></code>:</p>
 <ul class="simple">
 <li><p><strong>coordinates=xyz</strong>: Standard 3-axis mapping (X→joint0, Y→joint1, Z→joint2)</p></li>
 <li><p><strong>coordinates=xyyz</strong>: Gantry with dual Y motors (X→joint0, Y→joint1&amp;joint2, Z→joint3)</p></li>
 <li><p><strong>coordinates=xyzabc</strong>: 6-axis machine. Note that calibration is only applied to the X, Y, and Z axes.</p></li>
 </ul>
-</li>
-<li><p><code class="docutils literal notranslate"><span class="pre">kinstype</span></code></p>
-<p>Specifies the kinematics type, as in <code class="docutils literal notranslate"><span class="pre">trivkins</span></code>:</p>
+</section>
+<section id="degree">
+<h3><span class="section-number">5.3.2. </span><code class="docutils literal notranslate"><span class="pre">degree</span></code><a class="headerlink" href="#degree" title="Link to this heading">¶</a></h3>
+<p>Specifies the degree <span class="math notranslate nohighlight">\(n\)</span> of the coordinate transformation, an integer from 1 to 5 (default: 1). It sets the number of calibration matrices, and thus the HAL parameters that the module creates:</p>
 <ul class="simple">
-<li><p><strong>kinstype=1</strong>: KINEMATICS_IDENTITY (default)</p></li>
-<li><p><strong>kinstype=B</strong>: KINEMATICS_BOTH</p></li>
-<li><p><strong>kinstype=F</strong>: KINEMATICS_FORWARD_ONLY</p></li>
-<li><p><strong>kinstype=I</strong>: KINEMATICS_INVERSE_ONLY</p></li>
+<li><p><strong>degree=1</strong>: Linear transformation, with <span class="math notranslate nohighlight">\(\mathbf{A}_1\)</span> and <span class="math notranslate nohighlight">\(\mathbf{c}\)</span> (default)</p></li>
+<li><p><strong>degree=2</strong>: Adds the quadratic terms, with <span class="math notranslate nohighlight">\(\mathbf{A}_2\)</span></p></li>
+<li><p><strong>degree=3</strong>: Adds the cubic terms, with <span class="math notranslate nohighlight">\(\mathbf{A}_3\)</span></p></li>
 </ul>
-</li>
-</ul>
+<p>The maximum degree is set to 5 at compile time with the <code class="docutils literal notranslate"><span class="pre">CALIB_XYZ_MAX_DEGREE</span></code> macro. The module fails to load if the degree is outside the valid range.</p>
+</section>
 </section>
 <section id="hal-parameters">
 <h2><span class="section-number">5.4. </span>HAL Parameters<a class="headerlink" href="#hal-parameters" title="Link to this heading">¶</a></h2>
-<p><strong>Calibration Matrix A (Linear Terms)</strong>:</p>
+<section id="calibration-matrices-a1-to-an-terms-of-degree-1-to-n">
+<h3><span class="section-number">5.4.1. </span>Calibration Matrices A1 to An (Terms of Degree 1 to n)<a class="headerlink" href="#calibration-matrices-a1-to-an-terms-of-degree-1-to-n" title="Link to this heading">¶</a></h3>
+<p>For each <span class="math notranslate nohighlight">\(k\)</span> from 1 to the value of the <code class="docutils literal notranslate"><span class="pre">degree</span></code> module parameter, the module creates nine parameters for the entries of <span class="math notranslate nohighlight">\(\mathbf{A}_k\)</span>, with <code class="docutils literal notranslate"><span class="pre">&lt;k&gt;</span></code> replaced by the number <span class="math notranslate nohighlight">\(k\)</span>:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-a.xx</span></code> (float, RW, default: 1.0)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-a.xy</span></code> (float, RW, default: 0.0)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-a.xz</span></code> (float, RW, default: 0.0)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-a.yx</span></code> (float, RW, default: 0.0)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-a.yy</span></code> (float, RW, default: 1.0)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-a.yz</span></code> (float, RW, default: 0.0)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-a.zx</span></code> (float, RW, default: 0.0)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-a.zy</span></code> (float, RW, default: 0.0)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-a.zz</span></code> (float, RW, default: 1.0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-a&lt;k&gt;.xx</span></code> (float, RW, default: 1.0 for <span class="math notranslate nohighlight">\(k = 1\)</span>, 0.0 otherwise)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-a&lt;k&gt;.xy</span></code> (float, RW, default: 0.0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-a&lt;k&gt;.xz</span></code> (float, RW, default: 0.0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-a&lt;k&gt;.yx</span></code> (float, RW, default: 0.0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-a&lt;k&gt;.yy</span></code> (float, RW, default: 1.0 for <span class="math notranslate nohighlight">\(k = 1\)</span>, 0.0 otherwise)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-a&lt;k&gt;.yz</span></code> (float, RW, default: 0.0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-a&lt;k&gt;.zx</span></code> (float, RW, default: 0.0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-a&lt;k&gt;.zy</span></code> (float, RW, default: 0.0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-a&lt;k&gt;.zz</span></code> (float, RW, default: 1.0 for <span class="math notranslate nohighlight">\(k = 1\)</span>, 0.0 otherwise)</p></li>
 </ul>
-<p><strong>Calibration Matrix B (Quadratic Terms)</strong>:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-b.xx</span></code> (float, RW, default: 0.0)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-b.xy</span></code> (float, RW, default: 0.0)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-b.xz</span></code> (float, RW, default: 0.0)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-b.yx</span></code> (float, RW, default: 0.0)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-b.yy</span></code> (float, RW, default: 0.0)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-b.yz</span></code> (float, RW, default: 0.0)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-b.zx</span></code> (float, RW, default: 0.0)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-b.zy</span></code> (float, RW, default: 0.0)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-b.zz</span></code> (float, RW, default: 0.0)</p></li>
-</ul>
-<p><strong>Calibration Vector C (Offset Terms)</strong>:</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">z</span></code> letters of each parameter name indicate the row and column of the entry in <span class="math notranslate nohighlight">\(\mathbf{A}_k\)</span>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{A}_k =
+\begin{bmatrix}
+\texttt{xx} &amp; \texttt{xy} &amp; \texttt{xz} \\
+\texttt{yx} &amp; \texttt{yy} &amp; \texttt{yz} \\
+\texttt{zx} &amp; \texttt{zy} &amp; \texttt{zz}
+\end{bmatrix}\end{split}\]</div>
+</div>
+</section>
+<section id="calibration-vector-c-offset-terms">
+<h3><span class="section-number">5.4.2. </span>Calibration Vector c (Offset Terms)<a class="headerlink" href="#calibration-vector-c-offset-terms" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-c.x</span></code> (float, RW, default: 0.0)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-c.y</span></code> (float, RW, default: 0.0)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.calib-c.z</span></code> (float, RW, default: 0.0)</p></li>
 </ul>
-<p><strong>Joint Limits</strong>:</p>
+</section>
+<section id="joint-limits">
+<h3><span class="section-number">5.4.3. </span>Joint Limits<a class="headerlink" href="#joint-limits" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.min-limit.x</span></code> (float, RW, default: -∞)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.min-limit.y</span></code> (float, RW, default: -∞)</p></li>
@@ -404,9 +422,11 @@ make
 <li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.max-limit.z</span></code> (float, RW, default: +∞)</p></li>
 </ul>
 </section>
+</section>
 <section id="hal-pins">
 <h2><span class="section-number">5.5. </span>HAL Pins<a class="headerlink" href="#hal-pins" title="Link to this heading">¶</a></h2>
-<p><strong>Inverse Kinematics Solver Settings</strong>:</p>
+<section id="inverse-kinematics-solver-settings">
+<h3><span class="section-number">5.5.1. </span>Inverse Kinematics Solver Settings<a class="headerlink" href="#inverse-kinematics-solver-settings" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">calibxyzkins.max-iter</span></code> (u32, IO, default: 10)</p>
 <ul>
@@ -420,15 +440,38 @@ make
 </li>
 </ul>
 </section>
+</section>
 <section id="inverse-kinematics">
 <h2><span class="section-number">5.6. </span>Inverse Kinematics<a class="headerlink" href="#inverse-kinematics" title="Link to this heading">¶</a></h2>
-<p>The module uses the Newton-Raphson method to solve the inverse kinematics problem iteratively:</p>
-<ol class="arabic simple">
-<li><p>Initialize the <span class="math notranslate nohighlight">\(3 \times 1\)</span> vector of joint positions <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> (bounded by joint limits if specified)</p></li>
-<li><p>Compute function: <span class="math notranslate nohighlight">\(F = A \, \mathbf{x} + B \, \mathbf{x}^2 + C - \text{target_position}\)</span></p></li>
-<li><p>Compute Jacobian: <span class="math notranslate nohighlight">\(J = A + 2 \, B \, \text{diag}(\mathbf{x})\)</span></p></li>
-<li><p>Update joints: <span class="math notranslate nohighlight">\(\mathbf{x} := \mathbf{x} - J^{-1} F\)</span></p></li>
-<li><p>Repeat until convergence (<span class="math notranslate nohighlight">\(\|F\| &lt; \text{tolerance}\)</span>) or max iterations reached.</p></li>
+<p>The module uses the Newton-Raphson method to solve the inverse kinematics problem iteratively. With:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\mathbf{x} = [x, y, z]^T\)</span> the joint positions</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{x}' = [x', y', z']^T\)</span> the target position</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{x}^k = [x^k, y^k, z^k]^T\)</span> the element-wise <span class="math notranslate nohighlight">\(k\)</span>-th power of the joint positions</p></li>
+</ul>
+<p>The procedure is:</p>
+<ol class="arabic">
+<li><p>Initialize the joint positions to the target position: <span class="math notranslate nohighlight">\(\mathbf{x} = \mathbf{x}'\)</span> (bounded by joint limits if specified)</p></li>
+<li><p>Compute the residual:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\mathbf{r} = \mathbf{c} + \sum_{k=1}^{n} \mathbf{A}_k \mathbf{x}^k - \mathbf{x}'\]</div>
+</div>
+</li>
+<li><p>Stop if convergence is reached (<span class="math notranslate nohighlight">\(\lVert \mathbf{r} \rVert_2 &lt; \text{tolerance}\)</span>).</p></li>
+<li><p>Compute the Jacobian:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\mathbf{J} = \sum_{k=1}^{n} k \mathbf{A}_k \text{diag}(\mathbf{x})^{k-1}\]</div>
+</div>
+</li>
+<li><p>Update the joint positions (bounded by joint limits if specified):</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\mathbf{x} \leftarrow \mathbf{x} - \mathbf{J}^{-1} \mathbf{r}\]</div>
+</div>
+</li>
+<li><p>Repeat from step 2 until max iterations reached.</p></li>
 </ol>
 </section>
 <section id="debugging">
@@ -466,13 +509,13 @@ make
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2000–2022 LinuxCNC.org; 2025 Tomás Domínguez Bolaño, Valentín Barral Vales, Carlos José Escudero Cascón, and José Antonio García Naya (CITIC Research Center, University of A Coruña, Spain)
+                Copyright &#169; 2000–2022 LinuxCNC.org; 2026 Tomás Domínguez Bolaño, Valentín Barral Vales, Carlos José Escudero Cascón, and José Antonio García Naya (CITIC Research Center, University of A Coruña, Spain)
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Nov 26, 2025</div>
+              Last updated on Dec 10, 2026</div>
           </div>
           <div class="right-details">
             
@@ -496,12 +539,26 @@ make
 <li><a class="reference internal" href="#">5. calibxyzkins - Calibrated XYZ Kinematics Module for LinuxCNC</a><ul>
 <li><a class="reference internal" href="#coordinate-transformation">5.1. Coordinate Transformation</a></li>
 <li><a class="reference internal" href="#installation">5.2. Installation</a><ul>
-<li><a class="reference internal" href="#loading-the-module">5.2.1. Loading the Module</a></li>
+<li><a class="reference internal" href="#prerequisites">5.2.1. Prerequisites</a></li>
+<li><a class="reference internal" href="#building">5.2.2. Building</a></li>
+<li><a class="reference internal" href="#loading-the-module">5.2.3. Loading the Module</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#module-parameters">5.3. Module Parameters</a></li>
-<li><a class="reference internal" href="#hal-parameters">5.4. HAL Parameters</a></li>
-<li><a class="reference internal" href="#hal-pins">5.5. HAL Pins</a></li>
+<li><a class="reference internal" href="#module-parameters">5.3. Module Parameters</a><ul>
+<li><a class="reference internal" href="#coordinates">5.3.1. <code class="docutils literal notranslate"><span class="pre">coordinates</span></code></a></li>
+<li><a class="reference internal" href="#degree">5.3.2. <code class="docutils literal notranslate"><span class="pre">degree</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#hal-parameters">5.4. HAL Parameters</a><ul>
+<li><a class="reference internal" href="#calibration-matrices-a1-to-an-terms-of-degree-1-to-n">5.4.1. Calibration Matrices A1 to An (Terms of Degree 1 to n)</a></li>
+<li><a class="reference internal" href="#calibration-vector-c-offset-terms">5.4.2. Calibration Vector c (Offset Terms)</a></li>
+<li><a class="reference internal" href="#joint-limits">5.4.3. Joint Limits</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#hal-pins">5.5. HAL Pins</a><ul>
+<li><a class="reference internal" href="#inverse-kinematics-solver-settings">5.5.1. Inverse Kinematics Solver Settings</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#inverse-kinematics">5.6. Inverse Kinematics</a></li>
 <li><a class="reference internal" href="#debugging">5.7. Debugging</a></li>
 </ul>
@@ -516,12 +573,12 @@ make
     </aside>
   </div>
 </div><script src="../../_static/documentation_options.js?v=5929fcd5"></script>
-    <script src="../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     </body>
 </html>

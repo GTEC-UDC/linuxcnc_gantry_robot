@@ -6,10 +6,10 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="4.1. Installation and Basic Usage" href="01_installation.html"><link rel="prev" title="3.8. LinuxCNC Configuration" href="../03_linuxcnc/08_linuxcnc_configuration.html">
         <link rel="prefetch" href="../../_static/logo_udc_gtec_citic.svg" as="image">
 
-    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>4. Error Analysis and Calibration - LinuxCNC Gantry Robot System</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=4e80d089" />
@@ -272,30 +272,52 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section class="tex2jax_ignore mathjax_ignore" id="error-analysis-and-calibration">
-<span id="sec-error-analysis-calibration"></span><h1><span class="section-number">4. </span>Error Analysis and Calibration<a class="headerlink" href="#error-analysis-and-calibration" title="Link to this heading">¶</a></h1>
+          <section class="tex2jax_ignore mathjax_ignore" id="sec-error-analysis-calibration">
+<span id="error-analysis-and-calibration"></span><h1><span class="section-number">4. </span>Error Analysis and Calibration<a class="headerlink" href="#sec-error-analysis-calibration" title="Link to this heading">¶</a></h1>
 <p>The gantry robot system includes a calibration solution that leverages an existing <a class="reference external" href="https://optitrack.com/">OptiTrack</a> motion capture system to measure and compensate for systematic positioning errors caused by minor structural deviations in the robot. This calibration system enables the gantry robot to achieve sub-centimeter precision across its entire work envelope.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p>It is assumed that the gantry data is the commanded position of the gantry robot and the OptiTrack data is the actual position of the gantry robot. After the calibration is complete it can be evaluated with several scripts, which correct the OptiTrack data with the calibration parameters and compare the obtained positions with the reference gantry data.</p>
+<p>It is assumed that the gantry data is the position measured by the encoders of the gantry robot (the encoder position) and the OptiTrack data is the actual position of the gantry robot.</p>
 </div>
 <p>The error analysis and calibration system consists of several scripts to process and analyze the data collected from both the gantry robot and the OptiTrack motion capture system:</p>
-<ol class="arabic simple">
+<ol class="arabic">
 <li><p><strong>Raw Data Visualization</strong>: <code class="docutils literal notranslate"><span class="pre">plot_movement_gantry.py</span></code> and <code class="docutils literal notranslate"><span class="pre">plot_movement_optitrack.py</span></code> scripts to visualize the raw gantry and OptiTrack data before calibration.</p></li>
 <li><p><strong>Calibration</strong>: <code class="docutils literal notranslate"><span class="pre">run_calibration.py</span></code> is the script that processes the raw data, performing the following steps:</p>
 <ul class="simple">
-<li><p><strong>Alignment</strong>: Temporal and spatial alignment of OptiTrack and gantry robot coordinate systems using translation, rotation, and time shift transformations.</p></li>
-<li><p><strong>Correction</strong>: Non-orthogonal and non-linear transformation of the OptiTrack data to correct errors intrinsic to the gantry robot.</p></li>
+<li><p><strong>Alignment</strong>: Temporal and spatial transformation of the OptiTrack data to the gantry coordinate system, using translation, rotation, and time shift transformations.</p></li>
+<li><p><strong>Correction</strong>: Polynomial transformation applied to the gantry data to correct intrinsic errors of the gantry robot.</p></li>
 </ul>
 </li>
 <li><p><strong>Analysis</strong>: Various scripts for plotting and analyzing the gantry and OptiTrack data, which can be executed after the calibration is complete:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">check_params.py</span></code>: Check the calibration parameters.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check_inverse_kinematics.py</span></code>: Check the convergence of the inverse kinematics solver over the workspace.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">print_calibxyzkins_config.py</span></code>: Print the HAL configuration for the <code class="docutils literal notranslate"><span class="pre">calibxyzkins</span></code> module.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">plot_movement.py</span></code>: Visualize the gantry and OptiTrack path.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">plot_errors.py</span></code>: Plot positioning errors over time.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">plot_kinematics.py</span></code>: Plot the position, velocity and acceleration of the gantry and of the platform over time, and print their maximum values.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">plot_errors_scatter.py</span></code>: Plot positioning errors scatter plots.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">plot_errors_probability.py</span></code>: Plot positioning errors probability distributions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">print_errors_summary.py</span></code>: Print a statistical summary of the positioning errors.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">print_rejected_samples.py</span></code>: Print the samples rejected from the correction fit and the markers reconstructed in them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">plot_marker_errors.py</span></code>: Plot the OptiTrack marker residuals and the centroid error.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">plot_calibration_2d.py</span></code> and <code class="docutils literal notranslate"><span class="pre">plot_calibration_3d.py</span></code>: Plot the correction transformation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">compare_correction_models.py</span></code>: Compare correction models with different terms.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check_vibration.py</span></code>: Check the effect of an oscillation of the platform on the positioning residual, by computing it with and without a low-pass filter.</p></li>
+</ul>
+</li>
+<li><p><strong>Clock drift</strong>: Scripts to estimate the clock drift between the gantry and OptiTrack in the calibration measurement:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">estimate_calibration_clock_drift.py</span></code>: Estimate the time offset and the clock drift.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check_clock_drift_impact.py</span></code>: Check the effect of a clock drift on the calibration.</p></li>
+</ul>
+<p>If the LinuxCNC and Optitrack PCs clocks are synchronised with the same NTP server the clock drift should be close to 0.</p>
+</li>
+<li><p><strong>Validation with the RoboLoc-G dataset</strong>: Scripts to generate results using the <a class="reference external" href="https://doi.org/10.5281/zenodo.24752871">RoboLoc-G dataset</a>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">validate_dataset.py</span></code>: Compare the OptiTrack and gantry positions of the dataset, before and after the correction.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">plot_dataset_errors.py</span></code>: Plot the error between OptiTrack and the gantry over time for each take.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">estimate_dataset_clock_drift.py</span></code>: Estimate the clock drift between the gantry and OptiTrack in the dataset.</p></li>
 </ul>
 </li>
 </ol>
@@ -305,20 +327,20 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="01_installation.html">4.1. Installation and Basic Usage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_calibration.html">4.2. Data and Calibration</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="02_calibration.html#data-format">4.2.1. Data Format</a></li>
-<li class="toctree-l2"><a class="reference internal" href="02_calibration.html#calibration-process">4.2.2. Calibration Process</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_calibration.html#sec-data-format">4.2.1. Data Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_calibration.html#sec-calibration-process">4.2.2. Calibration Process</a></li>
 <li class="toctree-l2"><a class="reference internal" href="02_calibration.html#parameters-validation">4.2.3. Parameters Validation</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="03_usage.html">4.3. Usage</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="03_usage.html#raw-gantry-and-optitrack-path-visualization">4.3.1. Raw Gantry and OptiTrack Path Visualization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="03_usage.html#calibration-configuration">4.3.2. Calibration Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="03_usage.html#run-the-calibration">4.3.3. Run the Calibration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_usage.html#sec-run-calibration">4.3.3. Run the Calibration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="03_usage.html#run-the-parameters-validation">4.3.4. Run the Parameters Validation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="03_usage.html#linuxcnc-configuration-for-the-calibxyzkins-module">4.3.5. LinuxCNC Configuration for the <code class="docutils literal notranslate"><span class="pre">calibxyzkins</span></code> module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="03_usage.html#gantry-and-calibrated-optitrack-path-visualization">4.3.6. Gantry and Calibrated OptiTrack Path Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_usage.html#corrected-gantry-and-optitrack-path-visualization">4.3.6. Corrected Gantry and OptiTrack Path Visualization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="03_usage.html#plot-positioning-errors-over-time">4.3.7. Plot Positioning Errors Over Time</a></li>
-<li class="toctree-l2"><a class="reference internal" href="03_usage.html#plot-positioning-errors-scatter">4.3.8. Plot Positioning Errors Scatter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_usage.html#sec-plot-errors-scatter">4.3.8. Plot Positioning Errors Scatter</a></li>
 <li class="toctree-l2"><a class="reference internal" href="03_usage.html#plot-positioning-errors-probability-distributions">4.3.9. Plot Positioning Errors Probability Distributions</a></li>
 </ul>
 </li>
@@ -355,13 +377,13 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2000–2022 LinuxCNC.org; 2025 Tomás Domínguez Bolaño, Valentín Barral Vales, Carlos José Escudero Cascón, and José Antonio García Naya (CITIC Research Center, University of A Coruña, Spain)
+                Copyright &#169; 2000–2022 LinuxCNC.org; 2026 Tomás Domínguez Bolaño, Valentín Barral Vales, Carlos José Escudero Cascón, and José Antonio García Naya (CITIC Research Center, University of A Coruña, Spain)
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Nov 26, 2025</div>
+              Last updated on Dec 10, 2026</div>
           </div>
           <div class="right-details">
             
@@ -377,8 +399,8 @@
     </aside>
   </div>
 </div><script src="../../_static/documentation_options.js?v=5929fcd5"></script>
-    <script src="../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>

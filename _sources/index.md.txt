@@ -9,7 +9,7 @@ The system includes a custom calibration solution that leverages an existing [Op
 ---
 
 Copyright (C) 2000-2022 LinuxCNC.org\
-Copyright (C) 2025 Tomás Domínguez Bolaño, Valentín Barral Vales, Carlos José Escudero Cascón, and José Antonio García Naya.
+Copyright (C) 2026 Tomás Domínguez Bolaño, Valentín Barral Vales, Carlos José Escudero Cascón, and José Antonio García Naya (CITIC Research Center, University of A Coruña, Spain).
 
 Permission is granted to copy, distribute and/or modify this document
 under the terms of the GNU Free Documentation License, Version 1.3
@@ -19,17 +19,15 @@ A copy of the license is included in the section entitled "GNU Free Documentatio
 
 ---
 
-This work has been supported by grant PID2022-137099NB-C42 (MADDIE) and by project TED2021-130240B-I00 (IVRY) funded by MCIN/AEI/10.13039/501100011033 and the European Union NextGenerationEU/PRTR.
+This work was funded in part by the Xunta de Galicia under Grant ED431C 2024/18; and in part by MICIU/AEI/10.13039/501100011033 under grants PID2022-137099NB-C42 (MADDIE) and PID2025-169068NB-C31 (GEMMA); and by ERDF/EU.
 
 :::{ext-image} images/logos/ack_logos.*
 :width-html: 700px
 :name: fig:ack_logos
 :::
 
-:::{only} html
-<!-- -->
----
-<!-- -->
+:::{raw} html
+<hr class="docutils" />
 :::
 
 :::{toctree}

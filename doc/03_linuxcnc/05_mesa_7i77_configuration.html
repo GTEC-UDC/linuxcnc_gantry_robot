@@ -6,10 +6,10 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="3.6. Introduction to LinuxCNC" href="06_linuxcnc_introduction.html"><link rel="prev" title="3.4. MESA 7I96S Board Configuration" href="04_mesa_7i96s_configuration.html">
         <link rel="prefetch" href="../../_static/logo_udc_gtec_citic.svg" as="image">
 
-    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>3.5. MESA 7I77 Board Configuration - LinuxCNC Gantry Robot System</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=4e80d089" />
@@ -274,8 +274,8 @@
         <article role="main" id="furo-main-content">
           <section class="tex2jax_ignore mathjax_ignore" id="mesa-7i77-board-configuration">
 <h1><span class="section-number">3.5. </span>MESA 7I77 Board Configuration<a class="headerlink" href="#mesa-7i77-board-configuration" title="Link to this heading">¶</a></h1>
-<section id="v-main-power">
-<span id="sec-mesa7i77-power"></span><h2><span class="section-number">3.5.1. </span>5 V Main Power<a class="headerlink" href="#v-main-power" title="Link to this heading">¶</a></h2>
+<section id="sec-mesa7i77-power">
+<span id="v-main-power"></span><h2><span class="section-number">3.5.1. </span>5 V Main Power<a class="headerlink" href="#sec-mesa7i77-power" title="Link to this heading">¶</a></h2>
 <p>The MESA 7I77 board can draw its main 5V power either from the MESA 7I96S board or through its <code class="docutils literal notranslate"><span class="pre">TB1</span></code> connector. This power is needed for the encoders, analog outputs, and the RS-422 interface. The main power mode for the MESA 7I77 is selected using jumper <code class="docutils literal notranslate"><span class="pre">W5</span></code> as follows:</p>
 <ol class="arabic simple">
 <li><p>If <code class="docutils literal notranslate"><span class="pre">W5</span></code> is in the left position, power is supplied via the MESA 7I96S board. In this case, jumper <code class="docutils literal notranslate"><span class="pre">W6</span></code> on the MESA 7I96S board must be set to the up position.</p></li>
@@ -353,7 +353,7 @@
 <p>If <code class="docutils literal notranslate"><span class="pre">VFIELD</span></code> is between 8 V and 28 V, the same source can be used to power <code class="docutils literal notranslate"><span class="pre">VIN</span></code>. The board includes jumper W1, which, when placed in the left position, connects <code class="docutils literal notranslate"><span class="pre">VIN</span></code> with <code class="docutils literal notranslate"><span class="pre">VFIELD</span></code>. To use <code class="docutils literal notranslate"><span class="pre">VFIELD</span></code> values outside the <code class="docutils literal notranslate"><span class="pre">VIN</span></code> range (e.g., 5 V), you must place W1 in the right position to disconnect <code class="docutils literal notranslate"><span class="pre">VIN</span></code> and <code class="docutils literal notranslate"><span class="pre">VFIELD</span></code>, allowing for separate power supplies for <code class="docutils literal notranslate"><span class="pre">VIN</span></code> and <code class="docutils literal notranslate"><span class="pre">VFIELD</span></code>.</p>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>The voltage at <code class="docutils literal notranslate"><span class="pre">VFIELD</span></code> must have a maximum rise rate of 10 V/ms to prevent damage to the board. This is a limitation of MOSFET transistors <span id="id1">[<a class="reference internal" href="../../bibliography.html#id10" title="Toshiba Electronic Devices &amp; Storage Corporation. Impacts of the dv/dt rate on MOSFETs. July 2018. Application note. URL: https://toshiba.semicon-storage.com/info/application_note_en_20180726_AKX00069.pdf?did=59464.">Cor18a</a>, <a class="reference internal" href="../../bibliography.html#id11" title="Toshiba Electronic Devices &amp; Storage Corporation. MOSFET self-turn-on phenomenon. July 2018. Application note. URL: https://toshiba.semicon-storage.com/info/application_note_en_20180726_AKX00074.pdf?did=59473.">Cor18b</a>, <a class="reference internal" href="../../bibliography.html#id12" title="Nexperia. Power MOSFET frequently asked questions and answers. January 2023. Technical note. URL: https://assets.nexperia.com/documents/technical-note/TN00008.pdf.">Nex23</a>, <a class="reference internal" href="../../bibliography.html#id13" title="Yuming Bai, Deva Pattanayak, and Alex Q Huang. Analysis of dv/dt induced spurious turn-on of MOSFET. In CPES Annual Seminar. 2003.">BPH03</a>]</span>. Therefore, <code class="docutils literal notranslate"><span class="pre">VFIELD</span></code> must be connected directly to the power supply without using switches in the circuit.</p>
+<p>The voltage at <code class="docutils literal notranslate"><span class="pre">VFIELD</span></code> must have a maximum rise rate of 10 V/ms to prevent damage to the board. This is a limitation of MOSFET transistors <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../bibliography.html#id10" title="Toshiba Electronic Devices &amp; Storage Corporation. Impacts of the dv/dt rate on MOSFETs. July 2018. Application note. URL: https://toshiba.semicon-storage.com/info/application_note_en_20180726_AKX00069.pdf?did=59464.">Cor18a</a>, <a class="reference internal" href="../../bibliography.html#id11" title="Toshiba Electronic Devices &amp; Storage Corporation. MOSFET self-turn-on phenomenon. July 2018. Application note. URL: https://toshiba.semicon-storage.com/info/application_note_en_20180726_AKX00074.pdf?did=59473.">Cor18b</a>, <a class="reference internal" href="../../bibliography.html#id12" title="Nexperia. Power MOSFET frequently asked questions and answers. January 2023. Technical note. URL: https://assets.nexperia.com/documents/technical-note/TN00008.pdf.">Nex23</a>, <a class="reference internal" href="../../bibliography.html#id13" title="Yuming Bai, Deva Pattanayak, and Alex Q Huang. Analysis of dv/dt induced spurious turn-on of MOSFET. In CPES Annual Seminar. 2003.">BPH03</a>]</span>. Therefore, <code class="docutils literal notranslate"><span class="pre">VFIELD</span></code> must be connected directly to the power supply without using switches in the circuit.</p>
 </div>
 <p>As stated in <a class="reference internal" href="../02_igus_dryve_d1/05_inputs_outputs_page.html#sec-page-input-outputs"><span class="std std-numref">Section 2.5</span></a>, the MESA 7I96S board can only use 5 V logic for step and direction signals. Therefore, the logic for both the igus® dryve D1 controllers and the MESA 7I77 board must also be 5 V. Thus, in our gantry robot system, jumper <code class="docutils literal notranslate"><span class="pre">W1</span></code> on the MESA 7I77 board has been set to the right position, the <code class="docutils literal notranslate"><span class="pre">VIN</span></code> input to 24 V, and the <code class="docutils literal notranslate"><span class="pre">VFIELD</span></code> input to 5 V, as shown in <a class="reference internal" href="#fig-mesa7i77-right"><span class="std std-numref">Fig. 24</span></a>.</p>
 <figure class="align-default" id="fig-mesa7i77-right">
@@ -443,13 +443,13 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2000–2022 LinuxCNC.org; 2025 Tomás Domínguez Bolaño, Valentín Barral Vales, Carlos José Escudero Cascón, and José Antonio García Naya (CITIC Research Center, University of A Coruña, Spain)
+                Copyright &#169; 2000–2022 LinuxCNC.org; 2026 Tomás Domínguez Bolaño, Valentín Barral Vales, Carlos José Escudero Cascón, and José Antonio García Naya (CITIC Research Center, University of A Coruña, Spain)
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Nov 26, 2025</div>
+              Last updated on Dec 10, 2026</div>
           </div>
           <div class="right-details">
             
@@ -471,7 +471,7 @@
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">3.5. MESA 7I77 Board Configuration</a><ul>
-<li><a class="reference internal" href="#v-main-power">3.5.1. 5 V Main Power</a></li>
+<li><a class="reference internal" href="#sec-mesa7i77-power">3.5.1. 5 V Main Power</a></li>
 <li><a class="reference internal" href="#digital-inputs-and-outputs-power">3.5.2. Digital Inputs and Outputs Power</a></li>
 <li><a class="reference internal" href="#encoder-input-modes">3.5.3. Encoder Input Modes</a></li>
 </ul>
@@ -486,8 +486,8 @@
     </aside>
   </div>
 </div><script src="../../_static/documentation_options.js?v=5929fcd5"></script>
-    <script src="../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>

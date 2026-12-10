@@ -6,10 +6,10 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="4. Error Analysis and Calibration" href="../04_error_analysis_calibration/00_index.html"><link rel="prev" title="3.7. Basic LinuxCNC Usage" href="07_linuxcnc_basic_usage.html">
         <link rel="prefetch" href="../../_static/logo_udc_gtec_citic.svg" as="image">
 
-    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>3.8. LinuxCNC Configuration - LinuxCNC Gantry Robot System</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=4e80d089" />
@@ -272,11 +272,11 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section class="tex2jax_ignore mathjax_ignore" id="linuxcnc-configuration">
-<span id="sec-linuxcnc-configuration"></span><h1><span class="section-number">3.8. </span>LinuxCNC Configuration<a class="headerlink" href="#linuxcnc-configuration" title="Link to this heading">¶</a></h1>
+          <section class="tex2jax_ignore mathjax_ignore" id="sec-linuxcnc-configuration">
+<span id="linuxcnc-configuration"></span><h1><span class="section-number">3.8. </span>LinuxCNC Configuration<a class="headerlink" href="#sec-linuxcnc-configuration" title="Link to this heading">¶</a></h1>
 <p>As noted in <a class="reference internal" href="06_linuxcnc_introduction.html#sec-linuxcnc-intro-config"><span class="std std-numref">Section 3.6.2</span></a>, a LinuxCNC configuration comprises several files, requiring at least one INI file and one <abbr title="Hardware Abstraction Layer">HAL</abbr> file. The following sections detail the configuration of both file types, using the <code class="docutils literal notranslate"><span class="pre">citic_gantry_robot</span></code> configuration as an example.</p>
-<section id="ini-configuration">
-<span id="sec-linuxcnc-configuration-ini"></span><h2><span class="section-number">3.8.1. </span>INI Configuration<a class="headerlink" href="#ini-configuration" title="Link to this heading">¶</a></h2>
+<section id="sec-linuxcnc-configuration-ini">
+<span id="ini-configuration"></span><h2><span class="section-number">3.8.1. </span>INI Configuration<a class="headerlink" href="#sec-linuxcnc-configuration-ini" title="Link to this heading">¶</a></h2>
 <section id="ini-configuration-file-format">
 <h3><span class="section-number">3.8.1.1. </span>.ini Configuration File Format<a class="headerlink" href="#ini-configuration-file-format" title="Link to this heading">¶</a></h3>
 <p>An <code class="docutils literal notranslate"><span class="pre">.ini</span></code> file is a plain text file used for configuring applications and programs. It has a simple structure consisting of sections and key-value pairs. The basic syntax of an <code class="docutils literal notranslate"><span class="pre">.ini</span></code> file is as follows:</p>
@@ -300,12 +300,12 @@
 </li>
 </ul>
 </section>
-<section id="citic-gantry-robot-ini-configuration-file">
-<span id="sec-linuxcnc-configuration-ini-file"></span><h3><span class="section-number">3.8.1.2. </span><code class="docutils literal notranslate"><span class="pre">citic_gantry_robot.ini</span></code> Configuration File<a class="headerlink" href="#citic-gantry-robot-ini-configuration-file" title="Link to this heading">¶</a></h3>
+<section id="sec-linuxcnc-configuration-ini-file">
+<span id="citic-gantry-robot-ini-configuration-file"></span><h3><span class="section-number">3.8.1.2. </span><code class="docutils literal notranslate"><span class="pre">citic_gantry_robot.ini</span></code> Configuration File<a class="headerlink" href="#sec-linuxcnc-configuration-ini-file" title="Link to this heading">¶</a></h3>
 <p>Below are the different sections of the <code class="docutils literal notranslate"><span class="pre">citic_gantry_robot.ini</span></code> configuration file, with comments explaining the purpose of each parameter.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Not all available parameters are specified in some sections. For a complete list of parameters and their documentation, consult the LinuxCNC user manual <span id="id1">[<a class="reference internal" href="../../bibliography.html#id14" title="LinuxCNC Documentation. 2023. URL: https://linuxcnc.org/docs/.">lin23</a>]</span>.</p>
+<p>Not all available parameters are specified in some sections. For a complete list of parameters and their documentation, consult the LinuxCNC user manual <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../bibliography.html#id14" title="LinuxCNC Documentation. 2023. URL: https://linuxcnc.org/docs/.">lin23</a>]</span>.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -385,11 +385,11 @@
 <span class="linenos">67</span><span class="na">PYVCP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">gui_panel.xml</span>
 <span class="linenos">68</span>
 <span class="linenos">69</span><span class="c1"># File to open when starting LinuxCNC (optional).</span>
-<span class="linenos">70</span><span class="na">OPEN_FILE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="linenos">70</span><span class="na">OPEN_FILE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span>
 </pre></div>
 </div>
 </li>
-<li><p><strong>TASK Section</strong>: LinuxCNC task controller configuration. The task controller is responsible for communicating with the user interface, the motion planner, and the G-code interpreter. Currently, <code class="docutils literal notranslate"><span class="pre">milltask</span></code> is the only task controller available. For more information, consult the LinuxCNC user manual <span id="id2">[<a class="reference internal" href="../../bibliography.html#id14" title="LinuxCNC Documentation. 2023. URL: https://linuxcnc.org/docs/.">lin23</a>]</span> and the <code class="docutils literal notranslate"><span class="pre">milltask</span></code> man page, also available at <a class="reference external" href="http://linuxcnc.org/docs/devel/html/man/man1/milltask.1.html">http://linuxcnc.org/docs/devel/html/man/man1/milltask.1.html</a>.</p>
+<li><p><strong>TASK Section</strong>: LinuxCNC task controller configuration. The task controller is responsible for communicating with the user interface, the motion planner, and the G-code interpreter. Currently, <code class="docutils literal notranslate"><span class="pre">milltask</span></code> is the only task controller available. For more information, consult the LinuxCNC user manual <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../../bibliography.html#id14" title="LinuxCNC Documentation. 2023. URL: https://linuxcnc.org/docs/.">lin23</a>]</span> and the <code class="docutils literal notranslate"><span class="pre">milltask</span></code> man page, also available at <a class="reference external" href="http://linuxcnc.org/docs/devel/html/man/man1/milltask.1.html">http://linuxcnc.org/docs/devel/html/man/man1/milltask.1.html</a>.</p>
 <div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="linenos">74</span><span class="k">[TASK]</span>
 <span class="linenos">75</span><span class="c1"># Task controller configuration</span>
 <span class="linenos">76</span>
@@ -595,7 +595,7 @@
 <span class="linenos">281</span><span class="c1"># Position to which the joint will move when completing the homing process.</span>
 <span class="linenos">282</span><span class="na">HOME</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0</span>
 <span class="linenos">283</span>
-<span class="linenos">284</span><span class="c1"># Used to define the &#39;home all&#39; sequence.</span>
+<span class="linenos">284</span><span class="c1"># Used to define the 'home all' sequence.</span>
 <span class="linenos">285</span><span class="c1"># Note: the homing of the X joints must be synchronized, so we set their</span>
 <span class="linenos">286</span><span class="c1"># HOME_SEQUENCE options to -1. For more details check the LinuxCNC manual.</span>
 <span class="linenos">287</span><span class="na">HOME_SEQUENCE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">-1</span>
@@ -707,7 +707,7 @@
 <span class="linenos">584</span><span class="c1"># Position to which the joint will move when completing the homing process.</span>
 <span class="linenos">585</span><span class="na">HOME</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0</span>
 <span class="linenos">586</span>
-<span class="linenos">587</span><span class="c1"># Used to define the &#39;home all&#39; sequence.</span>
+<span class="linenos">587</span><span class="c1"># Used to define the 'home all' sequence.</span>
 <span class="linenos">588</span><span class="na">HOME_SEQUENCE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">3</span>
 <span class="linenos">589</span>
 <span class="linenos">590</span><span class="c1"># Home switch position, in machine units.</span>
@@ -790,8 +790,8 @@
 </ul>
 </section>
 </section>
-<section id="hal-configuration">
-<span id="sec-linuxcnc-configuration-hal"></span><h2><span class="section-number">3.8.2. </span><abbr title="Hardware Abstraction Layer">HAL</abbr> Configuration<a class="headerlink" href="#hal-configuration" title="Link to this heading">¶</a></h2>
+<section id="sec-linuxcnc-configuration-hal">
+<span id="hal-configuration"></span><h2><span class="section-number">3.8.2. </span><abbr title="Hardware Abstraction Layer">HAL</abbr> Configuration<a class="headerlink" href="#sec-linuxcnc-configuration-hal" title="Link to this heading">¶</a></h2>
 <p><abbr title="Hardware Abstraction Layer">HAL</abbr> is a fundamental component of LinuxCNC, serving as an interface between the machine’s software and hardware. It provides the infrastructure for communication among the system’s numerous software and hardware components. The <abbr title="Hardware Abstraction Layer">HAL</abbr> layer is composed of components that:</p>
 <ul class="simple">
 <li><p>Are interconnected, processing incoming data and providing outputs to other components (e.g., the motion planning algorithm instructs the motors on their movement).</p></li>
@@ -803,7 +803,7 @@
 </ul>
 </li>
 </ul>
-<p>The <abbr title="Hardware Abstraction Layer">HAL</abbr> components included with LinuxCNC are listed in the user manual <span id="id3">[<a class="reference internal" href="../../bibliography.html#id14" title="LinuxCNC Documentation. 2023. URL: https://linuxcnc.org/docs/.">lin23</a>]</span>, also available at <a class="reference external" href="http://linuxcnc.org/docs/stable/html/hal/components.html">http://linuxcnc.org/docs/stable/html/hal/components.html</a>. Additionally, each component has its own man page.</p>
+<p>The <abbr title="Hardware Abstraction Layer">HAL</abbr> components included with LinuxCNC are listed in the user manual <span class="bibtex-citation" id="id3">[<a class="reference internal" href="../../bibliography.html#id14" title="LinuxCNC Documentation. 2023. URL: https://linuxcnc.org/docs/.">lin23</a>]</span>, also available at <a class="reference external" href="http://linuxcnc.org/docs/stable/html/hal/components.html">http://linuxcnc.org/docs/stable/html/hal/components.html</a>. Additionally, each component has its own man page.</p>
 <section id="basic-concepts">
 <h3><span class="section-number">3.8.2.1. </span>Basic Concepts<a class="headerlink" href="#basic-concepts" title="Link to this heading">¶</a></h3>
 <ul>
@@ -813,11 +813,11 @@
 <li><p>Pins have a direction: input (IN), output (OUT), or input/output (I/O).</p></li>
 <li><p>A signal identifies a connection between pins.</p></li>
 </ul>
-<p><a class="reference internal" href="#fig-hal-circuit-concept"><span class="std std-numref">Fig. 29</span></a> from the LinuxCNC documentation <span id="id4">[<a class="reference internal" href="../../bibliography.html#id14" title="LinuxCNC Documentation. 2023. URL: https://linuxcnc.org/docs/.">lin23</a>]</span> illustrates the concepts of components, pins, and signals in <abbr title="Hardware Abstraction Layer">HAL</abbr>. In the figure, pin <code class="docutils literal notranslate"><span class="pre">pin3-out</span></code> of <code class="docutils literal notranslate"><span class="pre">component.0</span></code> connects to pins <code class="docutils literal notranslate"><span class="pre">pin3-in</span></code> and <code class="docutils literal notranslate"><span class="pre">pin4-in</span></code> of <code class="docutils literal notranslate"><span class="pre">component.1</span></code> (via the <code class="docutils literal notranslate"><span class="pre">signal-red</span></code> signal), and pin <code class="docutils literal notranslate"><span class="pre">pin1-out</span></code> of <code class="docutils literal notranslate"><span class="pre">component.1</span></code> connects to pin <code class="docutils literal notranslate"><span class="pre">pin1-in</span></code> of <code class="docutils literal notranslate"><span class="pre">component.0</span></code> (via the <code class="docutils literal notranslate"><span class="pre">signal</span> <span class="pre">blue</span></code> signal).</p>
+<p><a class="reference internal" href="#fig-hal-circuit-concept"><span class="std std-numref">Fig. 29</span></a> from the LinuxCNC documentation <span class="bibtex-citation" id="id4">[<a class="reference internal" href="../../bibliography.html#id14" title="LinuxCNC Documentation. 2023. URL: https://linuxcnc.org/docs/.">lin23</a>]</span> illustrates the concepts of components, pins, and signals in <abbr title="Hardware Abstraction Layer">HAL</abbr>. In the figure, pin <code class="docutils literal notranslate"><span class="pre">pin3-out</span></code> of <code class="docutils literal notranslate"><span class="pre">component.0</span></code> connects to pins <code class="docutils literal notranslate"><span class="pre">pin3-in</span></code> and <code class="docutils literal notranslate"><span class="pre">pin4-in</span></code> of <code class="docutils literal notranslate"><span class="pre">component.1</span></code> (via the <code class="docutils literal notranslate"><span class="pre">signal-red</span></code> signal), and pin <code class="docutils literal notranslate"><span class="pre">pin1-out</span></code> of <code class="docutils literal notranslate"><span class="pre">component.1</span></code> connects to pin <code class="docutils literal notranslate"><span class="pre">pin1-in</span></code> of <code class="docutils literal notranslate"><span class="pre">component.0</span></code> (via the <code class="docutils literal notranslate"><span class="pre">signal</span> <span class="pre">blue</span></code> signal).</p>
 <figure class="align-default" id="fig-hal-circuit-concept">
 <img alt="../../_images/hal_circuit_concept.png" src="../../_images/hal_circuit_concept.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 29 </span><span class="caption-text"><abbr title="Hardware Abstraction Layer">HAL</abbr> Concept — Connection as electrical circuits. Source: LinuxCNC documentation <span id="id5">[<a class="reference internal" href="../../bibliography.html#id14" title="LinuxCNC Documentation. 2023. URL: https://linuxcnc.org/docs/.">lin23</a>]</span>.</span><a class="headerlink" href="#fig-hal-circuit-concept" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 29 </span><span class="caption-text"><abbr title="Hardware Abstraction Layer">HAL</abbr> Concept — Connection as electrical circuits. Source: LinuxCNC documentation <span class="bibtex-citation" id="id5">[<a class="reference internal" href="../../bibliography.html#id14" title="LinuxCNC Documentation. 2023. URL: https://linuxcnc.org/docs/.">lin23</a>]</span>.</span><a class="headerlink" href="#fig-hal-circuit-concept" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </li>
@@ -940,8 +940,8 @@
 </li>
 </ul>
 </section>
-<section id="hal-file-format">
-<span id="sec-linuxcnc-configuration-hal-format"></span><h3><span class="section-number">3.8.2.3. </span>.hal File Format<a class="headerlink" href="#hal-file-format" title="Link to this heading">¶</a></h3>
+<section id="sec-linuxcnc-configuration-hal-format">
+<span id="hal-file-format"></span><h3><span class="section-number">3.8.2.3. </span>.hal File Format<a class="headerlink" href="#sec-linuxcnc-configuration-hal-format" title="Link to this heading">¶</a></h3>
 <p>A <code class="docutils literal notranslate"><span class="pre">.hal</span></code> file is a plain text file containing <abbr title="Hardware Abstraction Layer">HAL</abbr> commands. Comments can be included by starting lines with the hash symbol (<code class="docutils literal notranslate"><span class="pre">#</span></code>). Options from the <code class="docutils literal notranslate"><span class="pre">.ini</span></code> file can be accessed with the syntax <code class="docutils literal notranslate"><span class="pre">[&lt;section&gt;]&lt;option&gt;</span></code>, where <code class="docutils literal notranslate"><span class="pre">[&lt;section&gt;]</span></code> is the section name in square brackets and <code class="docutils literal notranslate"><span class="pre">&lt;option&gt;</span></code> is the corresponding option name within that section.</p>
 </section>
 <section id="citic-gantry-robot-hal-configuration-file">
@@ -949,7 +949,7 @@
 <p>As noted in <a class="reference internal" href="06_linuxcnc_introduction.html#sec-linuxcnc-intro-config"><span class="std std-numref">Section 3.6.2</span></a>, a LinuxCNC configuration includes at least one <code class="docutils literal notranslate"><span class="pre">.ini</span></code> file and one <code class="docutils literal notranslate"><span class="pre">.hal</span></code> file. Below we show several fragments of the <code class="docutils literal notranslate"><span class="pre">citic_gantry_robot.hal</span></code> configuration file, the main <abbr title="Hardware Abstraction Layer">HAL</abbr> file for the <code class="docutils literal notranslate"><span class="pre">citic_gantry_robot.ini</span></code> file as detailed in <a class="reference internal" href="#sec-linuxcnc-configuration-ini"><span class="std std-numref">Section 3.8.1</span></a>. Unlike the <code class="docutils literal notranslate"><span class="pre">.ini</span></code> format, the <code class="docutils literal notranslate"><span class="pre">.hal</span></code> format does not have a section syntax, however, for clarity, the file is presented below divided into different parts.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The documentation of the different <abbr title="Hardware Abstraction Layer">HAL</abbr> components and its pins can be found in the LinuxCNC man pages <span id="id6">[<a class="reference internal" href="../../bibliography.html#id14" title="LinuxCNC Documentation. 2023. URL: https://linuxcnc.org/docs/.">lin23</a>]</span>. The components and pins available in the running system can be also explored using the <code class="docutils literal notranslate"><span class="pre">halcmd</span></code> or <code class="docutils literal notranslate"><span class="pre">halshow</span></code> tools. See <a class="reference internal" href="#sec-linuxcnc-configuration-hal-tools"><span class="std std-numref">Section 3.8.3</span></a> for more details.</p>
+<p>The documentation of the different <abbr title="Hardware Abstraction Layer">HAL</abbr> components and its pins can be found in the LinuxCNC man pages <span class="bibtex-citation" id="id6">[<a class="reference internal" href="../../bibliography.html#id14" title="LinuxCNC Documentation. 2023. URL: https://linuxcnc.org/docs/.">lin23</a>]</span>. The components and pins available in the running system can be also explored using the <code class="docutils literal notranslate"><span class="pre">halcmd</span></code> or <code class="docutils literal notranslate"><span class="pre">halshow</span></code> tools. See <a class="reference internal" href="#sec-linuxcnc-configuration-hal-tools"><span class="std std-numref">Section 3.8.3</span></a> for more details.</p>
 </div>
 <ul>
 <li><p><strong>Load modules, add functions to threads, and other initial configurations</strong>:</p>
@@ -967,12 +967,12 @@
 <span class="linenos"> 12</span><span class="c"># **************</span>
 <span class="linenos"> 13</span><span class="c"># Motion control</span>
 <span class="linenos"> 14</span><span class="c"># **************</span>
-<span class="linenos"> 15</span><span class="c"># Note that with the option &quot;servo_period_nsec&quot; the module will create a</span>
-<span class="linenos"> 16</span><span class="c"># thread called &quot;servo-thread&quot;.</span>
+<span class="linenos"> 15</span><span class="c"># Note that with the option "servo_period_nsec" the module will create a</span>
+<span class="linenos"> 16</span><span class="c"># thread called "servo-thread".</span>
 <span class="linenos"> 17</span>
 <span class="linenos"> 18</span><span class="k">loadrt</span> <span class="p">[</span><span class="nv">EMCMOT</span><span class="p">]</span><span class="nv">EMCMOT</span> <span class="nv">servo_period_nsec</span><span class="o">=</span><span class="p">[</span><span class="nv">EMCMOT</span><span class="p">]</span><span class="nv">SERVO_PERIOD</span> <span class="nv">num_joints</span><span class="o">=</span><span class="p">[</span><span class="nv">KINS</span><span class="p">]</span><span class="nv">JOINTS</span>
 <span class="linenos"> 19</span>
-<span class="linenos"> 20</span><span class="c"># Add motion functions to the &quot;servo-thread&quot; thread</span>
+<span class="linenos"> 20</span><span class="c"># Add motion functions to the "servo-thread" thread</span>
 <span class="linenos"> 21</span><span class="k">addf</span> <span class="nv">motion-command-handler</span> <span class="nv">servo-thread</span>
 <span class="linenos"> 22</span><span class="k">addf</span> <span class="nv">motion-controller</span> <span class="nv">servo-thread</span>
 <span class="linenos"> 23</span>
@@ -991,7 +991,7 @@
 <span class="linenos"> 36</span><span class="c"># hm2_eth is the low-level controller for MESA boards with Ethernet</span>
 <span class="linenos"> 37</span><span class="c"># (Mesa Electronics Ethernet Anything IO boards)</span>
 <span class="linenos"> 38</span>
-<span class="linenos"> 39</span><span class="k">loadrt</span> <span class="nv">hm2_eth</span> <span class="nv">board_ip</span><span class="o">=</span><span class="s">&quot;192.168.1.121&quot;</span> <span class="nv">config</span><span class="o">=</span><span class="s">&quot;num_encoders=4 num_pwmgens=0 num_stepgens=1&quot;</span>
+<span class="linenos"> 39</span><span class="k">loadrt</span> <span class="nv">hm2_eth</span> <span class="nv">board_ip</span><span class="o">=</span><span class="s">"192.168.1.121"</span> <span class="nv">config</span><span class="o">=</span><span class="s">"num_encoders=4 num_pwmgens=0 num_stepgens=1"</span>
 <span class="linenos"> 40</span>
 <span class="linenos"> 41</span><span class="c"># Set the watchdog timeout for the MESA 7I96S board</span>
 <span class="linenos"> 42</span><span class="k">setp</span> <span class="nv">hm2_7i96s.0.watchdog.timeout_ns</span> <span class="mi">5000000</span>
@@ -1001,7 +1001,7 @@
 <span class="linenos"> 46</span><span class="k">setp</span> <span class="nv">hm2_7i96s.0.stepgen.timer-number</span> <span class="mi">1</span>
 <span class="linenos"> 47</span><span class="k">setp</span> <span class="nv">hm2_7i96s.0.encoder.timer-number</span> <span class="mi">1</span>
 <span class="linenos"> 48</span>
-<span class="linenos"> 49</span><span class="c"># Add functions to the &quot;servo-thread&quot; thread</span>
+<span class="linenos"> 49</span><span class="c"># Add functions to the "servo-thread" thread</span>
 <span class="linenos"> 50</span><span class="k">addf</span> <span class="nv">hm2_7i96s.0.read</span> <span class="nv">servo-thread</span>
 <span class="linenos"> 51</span><span class="k">addf</span> <span class="nv">hm2_7i96s.0.write</span> <span class="nv">servo-thread</span>
 <span class="linenos"> 52</span>
@@ -1343,9 +1343,9 @@
 </ul>
 </section>
 </section>
-<section id="hal-tools">
-<span id="sec-linuxcnc-configuration-hal-tools"></span><h2><span class="section-number">3.8.3. </span><abbr title="Hardware Abstraction Layer">HAL</abbr> Tools<a class="headerlink" href="#hal-tools" title="Link to this heading">¶</a></h2>
-<p>Several <abbr title="Hardware Abstraction Layer">HAL</abbr> tools are available for real-time visualization and diagnosis of pin states. The most notable ones are described below; for a complete list of tools, consult the LinuxCNC user manual <span id="id7">[<a class="reference internal" href="../../bibliography.html#id14" title="LinuxCNC Documentation. 2023. URL: https://linuxcnc.org/docs/.">lin23</a>]</span>.</p>
+<section id="sec-linuxcnc-configuration-hal-tools">
+<span id="hal-tools"></span><h2><span class="section-number">3.8.3. </span><abbr title="Hardware Abstraction Layer">HAL</abbr> Tools<a class="headerlink" href="#sec-linuxcnc-configuration-hal-tools" title="Link to this heading">¶</a></h2>
+<p>Several <abbr title="Hardware Abstraction Layer">HAL</abbr> tools are available for real-time visualization and diagnosis of pin states. The most notable ones are described below; for a complete list of tools, consult the LinuxCNC user manual <span class="bibtex-citation" id="id7">[<a class="reference internal" href="../../bibliography.html#id14" title="LinuxCNC Documentation. 2023. URL: https://linuxcnc.org/docs/.">lin23</a>]</span>.</p>
 <section id="halcmd">
 <h3><span class="section-number">3.8.3.1. </span>Halcmd<a class="headerlink" href="#halcmd" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">halcmd</span></code> is a command-line tool for interacting with <abbr title="Hardware Abstraction Layer">HAL</abbr>. When <code class="docutils literal notranslate"><span class="pre">halcmd</span></code> is executed, the following command line will appear:</p>
@@ -1414,8 +1414,8 @@ or
 </ul>
 </section>
 </section>
-<section id="pyvcp-python-virtual-control-panel">
-<span id="sec-linuxcnc-configuration-pyvcp"></span><h2><span class="section-number">3.8.4. </span>PyVCP (Python Virtual Control Panel)<a class="headerlink" href="#pyvcp-python-virtual-control-panel" title="Link to this heading">¶</a></h2>
+<section id="sec-linuxcnc-configuration-pyvcp">
+<span id="pyvcp-python-virtual-control-panel"></span><h2><span class="section-number">3.8.4. </span>PyVCP (Python Virtual Control Panel)<a class="headerlink" href="#sec-linuxcnc-configuration-pyvcp" title="Link to this heading">¶</a></h2>
 <p>PyVCP (Python Virtual Control Panel) is a LinuxCNC component that allows creating custom graphical user interface panels to complement the main LinuxCNC interface. These panels can be used to provide additional controls, indicators, and displays that can be tailored to specific machine requirements. The PyVCP GUI components can be connected to <abbr title="Hardware Abstraction Layer">HAL</abbr> pins for real-time interaction with the machine. Some of the PyVCP components are:</p>
 <ul class="simple">
 <li><p><strong>LED indicators</strong>: Visual status indicators that can show the state of a <abbr title="Hardware Abstraction Layer">HAL</abbr> pin.</p></li>
@@ -1424,7 +1424,7 @@ or
 <li><p><strong>Labels</strong>: Text displays for showing information.</p></li>
 <li><p><strong>Tables</strong>: Layout containers for organizing components in rows and columns.</p></li>
 </ul>
-<p>For the complete list of components and their configuration options, consult the PyVCP section of the LinuxCNC user manual <span id="id8">[<a class="reference internal" href="../../bibliography.html#id14" title="LinuxCNC Documentation. 2023. URL: https://linuxcnc.org/docs/.">lin23</a>]</span> (<a class="reference external" href="https://linuxcnc.org/docs/html/gui/pyvcp.html">https://linuxcnc.org/docs/html/gui/pyvcp.html</a>).</p>
+<p>For the complete list of components and their configuration options, consult the PyVCP section of the LinuxCNC user manual <span class="bibtex-citation" id="id8">[<a class="reference internal" href="../../bibliography.html#id14" title="LinuxCNC Documentation. 2023. URL: https://linuxcnc.org/docs/.">lin23</a>]</span> (<a class="reference external" href="https://linuxcnc.org/docs/html/gui/pyvcp.html">https://linuxcnc.org/docs/html/gui/pyvcp.html</a>).</p>
 <p>For our gantry robot system, we configured a PyVCP panel with LED status indicators, motor RPM displays, motor controller status indicators, and some convenient control buttons. <a class="reference internal" href="#fig-linuxcnc-gui-pyvcp"><span class="std std-numref">Fig. 33</span></a> shows the LinuxCNC AXIS interface with the custom PyVCP panel integrated on the right side.</p>
 <figure class="align-default" id="fig-linuxcnc-gui-pyvcp">
 <img alt="../../_images/linuxcnc_gui_pyvcp.png" src="../../_images/linuxcnc_gui_pyvcp.png" />
@@ -1448,65 +1448,65 @@ or
 <h3><span class="section-number">3.8.4.2. </span><code class="docutils literal notranslate"><span class="pre">gui_panel.xml</span></code> Configuration File<a class="headerlink" href="#gui-panel-xml-configuration-file" title="Link to this heading">¶</a></h3>
 <p>The gantry robot configuration uses a PyVCP panel that provides some monitoring and control capabilities. The panel is defined in the <code class="docutils literal notranslate"><span class="pre">gui_panel.xml</span></code> file and includes several functional sections. Below are the different sections of the <code class="docutils literal notranslate"><span class="pre">gui_panel.xml</span></code> configuration file.</p>
 <p><strong>LED Indicators</strong>: Displays the main system status with three colored LEDs.</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 4</span><span class="w">    </span><span class="nt">&lt;labelframe</span><span class="w"> </span><span class="na">text=</span><span class="s">&quot;LED indicators&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 4</span><span class="w">    </span><span class="nt">&lt;labelframe</span><span class="w"> </span><span class="na">text=</span><span class="s">"LED indicators"</span><span class="nt">&gt;</span>
 <span class="linenos"> 5</span><span class="w">        </span><span class="nt">&lt;label&gt;</span>
 <span class="linenos"> 6</span><span class="w">            </span><span class="cm">&lt;!-- vertical space --&gt;</span>
-<span class="linenos"> 7</span><span class="w">            </span><span class="nt">&lt;font&gt;</span>(&quot;DejaVu<span class="w"> </span>Sans&quot;,2)<span class="nt">&lt;/font&gt;</span>
+<span class="linenos"> 7</span><span class="w">            </span><span class="nt">&lt;font&gt;</span>("DejaVu<span class="w"> </span>Sans",2)<span class="nt">&lt;/font&gt;</span>
 <span class="linenos"> 8</span><span class="w">        </span><span class="nt">&lt;/label&gt;</span>
-<span class="linenos"> 9</span><span class="w">        </span><span class="nt">&lt;table</span><span class="w"> </span><span class="na">flexible_rows=</span><span class="s">&quot;[1]&quot;</span><span class="w"> </span><span class="na">flexible_columns=</span><span class="s">&quot;[1,3]&quot;</span><span class="nt">&gt;</span>
-<span class="linenos">10</span><span class="w">            </span><span class="nt">&lt;tablesticky</span><span class="w"> </span><span class="na">sticky=</span><span class="s">&quot;ns&quot;</span><span class="nt">/&gt;</span>
+<span class="linenos"> 9</span><span class="w">        </span><span class="nt">&lt;table</span><span class="w"> </span><span class="na">flexible_rows=</span><span class="s">"[1]"</span><span class="w"> </span><span class="na">flexible_columns=</span><span class="s">"[1,3]"</span><span class="nt">&gt;</span>
+<span class="linenos">10</span><span class="w">            </span><span class="nt">&lt;tablesticky</span><span class="w"> </span><span class="na">sticky=</span><span class="s">"ns"</span><span class="nt">/&gt;</span>
 <span class="linenos">11</span><span class="w">            </span><span class="nt">&lt;tablerow/&gt;</span>
 <span class="linenos">12</span><span class="w">            </span><span class="nt">&lt;led&gt;</span>
 <span class="linenos">13</span><span class="w">                </span><span class="nt">&lt;size&gt;</span>30<span class="nt">&lt;/size&gt;</span>
-<span class="linenos">14</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>&quot;green2&quot;<span class="nt">&lt;/on_color&gt;</span>
-<span class="linenos">15</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>&quot;gray50&quot;<span class="nt">&lt;/off_color&gt;</span>
-<span class="linenos">16</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>&quot;led-green&quot;<span class="nt">&lt;/halpin&gt;</span>
+<span class="linenos">14</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>"green2"<span class="nt">&lt;/on_color&gt;</span>
+<span class="linenos">15</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>"gray50"<span class="nt">&lt;/off_color&gt;</span>
+<span class="linenos">16</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>"led-green"<span class="nt">&lt;/halpin&gt;</span>
 <span class="linenos">17</span><span class="w">            </span><span class="nt">&lt;/led&gt;</span>
 <span class="linenos">18</span><span class="w">            </span><span class="nt">&lt;led&gt;</span>
 <span class="linenos">19</span><span class="w">                </span><span class="nt">&lt;size&gt;</span>30<span class="nt">&lt;/size&gt;</span>
-<span class="linenos">20</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>&quot;yellow&quot;<span class="nt">&lt;/on_color&gt;</span>
-<span class="linenos">21</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>&quot;gray50&quot;<span class="nt">&lt;/off_color&gt;</span>
-<span class="linenos">22</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>&quot;led-yellow&quot;<span class="nt">&lt;/halpin&gt;</span>
+<span class="linenos">20</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>"yellow"<span class="nt">&lt;/on_color&gt;</span>
+<span class="linenos">21</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>"gray50"<span class="nt">&lt;/off_color&gt;</span>
+<span class="linenos">22</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>"led-yellow"<span class="nt">&lt;/halpin&gt;</span>
 <span class="linenos">23</span><span class="w">            </span><span class="nt">&lt;/led&gt;</span>
 <span class="linenos">24</span><span class="w">            </span><span class="nt">&lt;led&gt;</span>
 <span class="linenos">25</span><span class="w">                </span><span class="nt">&lt;size&gt;</span>30<span class="nt">&lt;/size&gt;</span>
-<span class="linenos">26</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>&quot;red&quot;<span class="nt">&lt;/on_color&gt;</span>
-<span class="linenos">27</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>&quot;gray50&quot;<span class="nt">&lt;/off_color&gt;</span>
-<span class="linenos">28</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>&quot;led-red&quot;<span class="nt">&lt;/halpin&gt;</span>
+<span class="linenos">26</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>"red"<span class="nt">&lt;/on_color&gt;</span>
+<span class="linenos">27</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>"gray50"<span class="nt">&lt;/off_color&gt;</span>
+<span class="linenos">28</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>"led-red"<span class="nt">&lt;/halpin&gt;</span>
 <span class="linenos">29</span><span class="w">            </span><span class="nt">&lt;/led&gt;</span>
 <span class="linenos">30</span><span class="w">        </span><span class="nt">&lt;/table&gt;</span>
 <span class="linenos">31</span><span class="w">        </span><span class="nt">&lt;label&gt;</span>
 <span class="linenos">32</span><span class="w">            </span><span class="cm">&lt;!-- vertical space --&gt;</span>
-<span class="linenos">33</span><span class="w">            </span><span class="nt">&lt;font&gt;</span>(&quot;DejaVu<span class="w"> </span>Sans&quot;,2)<span class="nt">&lt;/font&gt;</span>
+<span class="linenos">33</span><span class="w">            </span><span class="nt">&lt;font&gt;</span>("DejaVu<span class="w"> </span>Sans",2)<span class="nt">&lt;/font&gt;</span>
 <span class="linenos">34</span><span class="w">        </span><span class="nt">&lt;/label&gt;</span>
 <span class="linenos">35</span><span class="w">    </span><span class="nt">&lt;/labelframe&gt;</span>
 </pre></div>
 </div>
 <p><strong>Motor RPM</strong>: Shows real-time motor RPM speeds using bar displays:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="linenos">40</span><span class="w">    </span><span class="nt">&lt;labelframe</span><span class="w"> </span><span class="na">text=</span><span class="s">&quot;Motor RPM&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="linenos">40</span><span class="w">    </span><span class="nt">&lt;labelframe</span><span class="w"> </span><span class="na">text=</span><span class="s">"Motor RPM"</span><span class="nt">&gt;</span>
 <span class="linenos">41</span><span class="w">        </span><span class="nt">&lt;relief&gt;</span>SUNKEN<span class="nt">&lt;/relief&gt;</span>
 <span class="linenos">42</span><span class="w">        </span><span class="nt">&lt;bd&gt;</span>2<span class="nt">&lt;/bd&gt;</span>
 <span class="linenos">43</span><span class="w">        </span><span class="nt">&lt;label&gt;</span>
-<span class="linenos">44</span><span class="w">            </span><span class="nt">&lt;text&gt;</span>&quot;X&quot;<span class="nt">&lt;/text&gt;</span>
+<span class="linenos">44</span><span class="w">            </span><span class="nt">&lt;text&gt;</span>"X"<span class="nt">&lt;/text&gt;</span>
 <span class="linenos">45</span><span class="w">        </span><span class="nt">&lt;/label&gt;</span>
 <span class="linenos">46</span><span class="w">        </span><span class="nt">&lt;bar&gt;</span>
-<span class="linenos">47</span><span class="w">            </span><span class="nt">&lt;halpin&gt;</span>&quot;x-rpm&quot;<span class="nt">&lt;/halpin&gt;</span>
+<span class="linenos">47</span><span class="w">            </span><span class="nt">&lt;halpin&gt;</span>"x-rpm"<span class="nt">&lt;/halpin&gt;</span>
 <span class="linenos">48</span><span class="w">            </span><span class="nt">&lt;min_&gt;</span>-3000<span class="nt">&lt;/min_&gt;</span>
 <span class="linenos">49</span><span class="w">            </span><span class="nt">&lt;max_&gt;</span>3000<span class="nt">&lt;/max_&gt;</span>
 <span class="linenos">50</span><span class="w">        </span><span class="nt">&lt;/bar&gt;</span>
 <span class="linenos">51</span><span class="w">        </span><span class="nt">&lt;label&gt;</span>
-<span class="linenos">52</span><span class="w">            </span><span class="nt">&lt;text&gt;</span>&quot;Y&quot;<span class="nt">&lt;/text&gt;</span>
+<span class="linenos">52</span><span class="w">            </span><span class="nt">&lt;text&gt;</span>"Y"<span class="nt">&lt;/text&gt;</span>
 <span class="linenos">53</span><span class="w">        </span><span class="nt">&lt;/label&gt;</span>
 <span class="linenos">54</span><span class="w">        </span><span class="nt">&lt;bar&gt;</span>
-<span class="linenos">55</span><span class="w">            </span><span class="nt">&lt;halpin&gt;</span>&quot;y-rpm&quot;<span class="nt">&lt;/halpin&gt;</span>
+<span class="linenos">55</span><span class="w">            </span><span class="nt">&lt;halpin&gt;</span>"y-rpm"<span class="nt">&lt;/halpin&gt;</span>
 <span class="linenos">56</span><span class="w">            </span><span class="nt">&lt;min_&gt;</span>-3000<span class="nt">&lt;/min_&gt;</span>
 <span class="linenos">57</span><span class="w">            </span><span class="nt">&lt;max_&gt;</span>3000<span class="nt">&lt;/max_&gt;</span>
 <span class="linenos">58</span><span class="w">        </span><span class="nt">&lt;/bar&gt;</span>
 <span class="linenos">59</span><span class="w">        </span><span class="nt">&lt;label&gt;</span>
-<span class="linenos">60</span><span class="w">            </span><span class="nt">&lt;text&gt;</span>&quot;Z&quot;<span class="nt">&lt;/text&gt;</span>
+<span class="linenos">60</span><span class="w">            </span><span class="nt">&lt;text&gt;</span>"Z"<span class="nt">&lt;/text&gt;</span>
 <span class="linenos">61</span><span class="w">        </span><span class="nt">&lt;/label&gt;</span>
 <span class="linenos">62</span><span class="w">        </span><span class="nt">&lt;bar&gt;</span>
-<span class="linenos">63</span><span class="w">            </span><span class="nt">&lt;halpin&gt;</span>&quot;z-rpm&quot;<span class="nt">&lt;/halpin&gt;</span>
+<span class="linenos">63</span><span class="w">            </span><span class="nt">&lt;halpin&gt;</span>"z-rpm"<span class="nt">&lt;/halpin&gt;</span>
 <span class="linenos">64</span><span class="w">            </span><span class="nt">&lt;min_&gt;</span>-300<span class="nt">&lt;/min_&gt;</span>
 <span class="linenos">65</span><span class="w">            </span><span class="nt">&lt;max_&gt;</span>300<span class="nt">&lt;/max_&gt;</span>
 <span class="linenos">66</span><span class="w">        </span><span class="nt">&lt;/bar&gt;</span>
@@ -1514,116 +1514,116 @@ or
 </pre></div>
 </div>
 <p><strong>Motor Controllers</strong>: Displays error and alert status for each motor controller, and allows sending a reset signal to the motor controllers.</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 72</span><span class="w">    </span><span class="nt">&lt;labelframe</span><span class="w"> </span><span class="na">text=</span><span class="s">&quot;Motor controllers&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 72</span><span class="w">    </span><span class="nt">&lt;labelframe</span><span class="w"> </span><span class="na">text=</span><span class="s">"Motor controllers"</span><span class="nt">&gt;</span>
 <span class="linenos"> 73</span><span class="w">        </span><span class="nt">&lt;relief&gt;</span>SUNKEN<span class="nt">&lt;/relief&gt;</span>
 <span class="linenos"> 74</span><span class="w">        </span><span class="nt">&lt;bd&gt;</span>2<span class="nt">&lt;/bd&gt;</span>
-<span class="linenos"> 75</span><span class="w">        </span><span class="nt">&lt;table</span><span class="w"> </span><span class="na">flexible_rows=</span><span class="s">&quot;[1,2,3]&quot;</span><span class="w"> </span><span class="na">flexible_columns=</span><span class="s">&quot;[1,2,3,4,5]&quot;</span><span class="nt">&gt;</span>
-<span class="linenos"> 76</span><span class="w">            </span><span class="nt">&lt;tablesticky</span><span class="w"> </span><span class="na">sticky=</span><span class="s">&quot;ns&quot;</span><span class="nt">/&gt;</span>
+<span class="linenos"> 75</span><span class="w">        </span><span class="nt">&lt;table</span><span class="w"> </span><span class="na">flexible_rows=</span><span class="s">"[1,2,3]"</span><span class="w"> </span><span class="na">flexible_columns=</span><span class="s">"[1,2,3,4,5]"</span><span class="nt">&gt;</span>
+<span class="linenos"> 76</span><span class="w">            </span><span class="nt">&lt;tablesticky</span><span class="w"> </span><span class="na">sticky=</span><span class="s">"ns"</span><span class="nt">/&gt;</span>
 <span class="linenos"> 77</span><span class="w">            </span><span class="nt">&lt;tablerow/&gt;</span>
 <span class="linenos"> 78</span><span class="w">            </span><span class="nt">&lt;label&gt;&lt;/label&gt;</span>
 <span class="linenos"> 79</span><span class="w">            </span><span class="nt">&lt;label&gt;</span>
-<span class="linenos"> 80</span><span class="w">                </span><span class="nt">&lt;text&gt;</span>&quot;X1&quot;<span class="nt">&lt;/text&gt;</span>
-<span class="linenos"> 81</span><span class="w">                </span><span class="nt">&lt;font&gt;</span>(&quot;DejaVu<span class="w"> </span>Sans&quot;,12)<span class="nt">&lt;/font&gt;</span>
+<span class="linenos"> 80</span><span class="w">                </span><span class="nt">&lt;text&gt;</span>"X1"<span class="nt">&lt;/text&gt;</span>
+<span class="linenos"> 81</span><span class="w">                </span><span class="nt">&lt;font&gt;</span>("DejaVu<span class="w"> </span>Sans",12)<span class="nt">&lt;/font&gt;</span>
 <span class="linenos"> 82</span><span class="w">            </span><span class="nt">&lt;/label&gt;</span>
 <span class="linenos"> 83</span><span class="w">            </span><span class="nt">&lt;label&gt;</span>
-<span class="linenos"> 84</span><span class="w">                </span><span class="nt">&lt;text&gt;</span>&quot;X2&quot;<span class="nt">&lt;/text&gt;</span>
-<span class="linenos"> 85</span><span class="w">                </span><span class="nt">&lt;font&gt;</span>(&quot;DejaVu<span class="w"> </span>Sans&quot;,12)<span class="nt">&lt;/font&gt;</span>
+<span class="linenos"> 84</span><span class="w">                </span><span class="nt">&lt;text&gt;</span>"X2"<span class="nt">&lt;/text&gt;</span>
+<span class="linenos"> 85</span><span class="w">                </span><span class="nt">&lt;font&gt;</span>("DejaVu<span class="w"> </span>Sans",12)<span class="nt">&lt;/font&gt;</span>
 <span class="linenos"> 86</span><span class="w">            </span><span class="nt">&lt;/label&gt;</span>
 <span class="linenos"> 87</span><span class="w">            </span><span class="nt">&lt;label&gt;</span>
-<span class="linenos"> 88</span><span class="w">                </span><span class="nt">&lt;text&gt;</span>&quot;Y1&quot;<span class="nt">&lt;/text&gt;</span>
-<span class="linenos"> 89</span><span class="w">                </span><span class="nt">&lt;font&gt;</span>(&quot;DejaVu<span class="w"> </span>Sans&quot;,12)<span class="nt">&lt;/font&gt;</span>
+<span class="linenos"> 88</span><span class="w">                </span><span class="nt">&lt;text&gt;</span>"Y1"<span class="nt">&lt;/text&gt;</span>
+<span class="linenos"> 89</span><span class="w">                </span><span class="nt">&lt;font&gt;</span>("DejaVu<span class="w"> </span>Sans",12)<span class="nt">&lt;/font&gt;</span>
 <span class="linenos"> 90</span><span class="w">            </span><span class="nt">&lt;/label&gt;</span>
 <span class="linenos"> 91</span><span class="w">            </span><span class="nt">&lt;label&gt;</span>
-<span class="linenos"> 92</span><span class="w">                </span><span class="nt">&lt;text&gt;</span>&quot;Z&quot;<span class="nt">&lt;/text&gt;</span>
-<span class="linenos"> 93</span><span class="w">                </span><span class="nt">&lt;font&gt;</span>(&quot;DejaVu<span class="w"> </span>Sans&quot;,12)<span class="nt">&lt;/font&gt;</span>
+<span class="linenos"> 92</span><span class="w">                </span><span class="nt">&lt;text&gt;</span>"Z"<span class="nt">&lt;/text&gt;</span>
+<span class="linenos"> 93</span><span class="w">                </span><span class="nt">&lt;font&gt;</span>("DejaVu<span class="w"> </span>Sans",12)<span class="nt">&lt;/font&gt;</span>
 <span class="linenos"> 94</span><span class="w">            </span><span class="nt">&lt;/label&gt;</span>
 <span class="linenos"> 95</span>
 <span class="linenos"> 96</span><span class="w">            </span><span class="nt">&lt;tablerow/&gt;</span>
 <span class="linenos"> 97</span><span class="w">            </span><span class="nt">&lt;label&gt;</span>
-<span class="linenos"> 98</span><span class="w">                </span><span class="nt">&lt;text&gt;</span>&quot;Error&quot;<span class="nt">&lt;/text&gt;</span>
-<span class="linenos"> 99</span><span class="w">                </span><span class="nt">&lt;font&gt;</span>(&quot;DejaVu<span class="w"> </span>Sans&quot;,12)<span class="nt">&lt;/font&gt;</span>
+<span class="linenos"> 98</span><span class="w">                </span><span class="nt">&lt;text&gt;</span>"Error"<span class="nt">&lt;/text&gt;</span>
+<span class="linenos"> 99</span><span class="w">                </span><span class="nt">&lt;font&gt;</span>("DejaVu<span class="w"> </span>Sans",12)<span class="nt">&lt;/font&gt;</span>
 <span class="linenos">100</span><span class="w">            </span><span class="nt">&lt;/label&gt;</span>
 <span class="linenos">101</span><span class="w">            </span><span class="nt">&lt;led&gt;</span>
 <span class="linenos">102</span><span class="w">                </span><span class="nt">&lt;size&gt;</span>20<span class="nt">&lt;/size&gt;</span>
-<span class="linenos">103</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>&quot;red&quot;<span class="nt">&lt;/on_color&gt;</span>
-<span class="linenos">104</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>&quot;gray50&quot;<span class="nt">&lt;/off_color&gt;</span>
-<span class="linenos">105</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>&quot;led-x1-error&quot;<span class="nt">&lt;/halpin&gt;</span>
+<span class="linenos">103</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>"red"<span class="nt">&lt;/on_color&gt;</span>
+<span class="linenos">104</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>"gray50"<span class="nt">&lt;/off_color&gt;</span>
+<span class="linenos">105</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>"led-x1-error"<span class="nt">&lt;/halpin&gt;</span>
 <span class="linenos">106</span><span class="w">            </span><span class="nt">&lt;/led&gt;</span>
 <span class="linenos">107</span><span class="w">            </span><span class="nt">&lt;led&gt;</span>
 <span class="linenos">108</span><span class="w">                </span><span class="nt">&lt;size&gt;</span>20<span class="nt">&lt;/size&gt;</span>
-<span class="linenos">109</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>&quot;red&quot;<span class="nt">&lt;/on_color&gt;</span>
-<span class="linenos">110</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>&quot;gray50&quot;<span class="nt">&lt;/off_color&gt;</span>
-<span class="linenos">111</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>&quot;led-x2-error&quot;<span class="nt">&lt;/halpin&gt;</span>
+<span class="linenos">109</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>"red"<span class="nt">&lt;/on_color&gt;</span>
+<span class="linenos">110</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>"gray50"<span class="nt">&lt;/off_color&gt;</span>
+<span class="linenos">111</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>"led-x2-error"<span class="nt">&lt;/halpin&gt;</span>
 <span class="linenos">112</span><span class="w">            </span><span class="nt">&lt;/led&gt;</span>
 <span class="linenos">113</span><span class="w">            </span><span class="nt">&lt;led&gt;</span>
 <span class="linenos">114</span><span class="w">                </span><span class="nt">&lt;size&gt;</span>20<span class="nt">&lt;/size&gt;</span>
-<span class="linenos">115</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>&quot;red&quot;<span class="nt">&lt;/on_color&gt;</span>
-<span class="linenos">116</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>&quot;gray50&quot;<span class="nt">&lt;/off_color&gt;</span>
-<span class="linenos">117</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>&quot;led-y-error&quot;<span class="nt">&lt;/halpin&gt;</span>
+<span class="linenos">115</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>"red"<span class="nt">&lt;/on_color&gt;</span>
+<span class="linenos">116</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>"gray50"<span class="nt">&lt;/off_color&gt;</span>
+<span class="linenos">117</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>"led-y-error"<span class="nt">&lt;/halpin&gt;</span>
 <span class="linenos">118</span><span class="w">            </span><span class="nt">&lt;/led&gt;</span>
 <span class="linenos">119</span><span class="w">            </span><span class="nt">&lt;led&gt;</span>
 <span class="linenos">120</span><span class="w">                </span><span class="nt">&lt;size&gt;</span>20<span class="nt">&lt;/size&gt;</span>
-<span class="linenos">121</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>&quot;red&quot;<span class="nt">&lt;/on_color&gt;</span>
-<span class="linenos">122</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>&quot;gray50&quot;<span class="nt">&lt;/off_color&gt;</span>
-<span class="linenos">123</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>&quot;led-z-error&quot;<span class="nt">&lt;/halpin&gt;</span>
+<span class="linenos">121</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>"red"<span class="nt">&lt;/on_color&gt;</span>
+<span class="linenos">122</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>"gray50"<span class="nt">&lt;/off_color&gt;</span>
+<span class="linenos">123</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>"led-z-error"<span class="nt">&lt;/halpin&gt;</span>
 <span class="linenos">124</span><span class="w">            </span><span class="nt">&lt;/led&gt;</span>
 <span class="linenos">125</span>
 <span class="linenos">126</span><span class="w">            </span><span class="nt">&lt;tablerow/&gt;</span>
 <span class="linenos">127</span><span class="w">            </span><span class="nt">&lt;label&gt;</span>
-<span class="linenos">128</span><span class="w">                </span><span class="nt">&lt;text&gt;</span>&quot;Alert&quot;<span class="nt">&lt;/text&gt;</span>
-<span class="linenos">129</span><span class="w">                </span><span class="nt">&lt;font&gt;</span>(&quot;DejaVu<span class="w"> </span>Sans&quot;,12)<span class="nt">&lt;/font&gt;</span>
+<span class="linenos">128</span><span class="w">                </span><span class="nt">&lt;text&gt;</span>"Alert"<span class="nt">&lt;/text&gt;</span>
+<span class="linenos">129</span><span class="w">                </span><span class="nt">&lt;font&gt;</span>("DejaVu<span class="w"> </span>Sans",12)<span class="nt">&lt;/font&gt;</span>
 <span class="linenos">130</span><span class="w">            </span><span class="nt">&lt;/label&gt;</span>
 <span class="linenos">131</span><span class="w">            </span><span class="nt">&lt;led&gt;</span>
 <span class="linenos">132</span><span class="w">                </span><span class="nt">&lt;size&gt;</span>20<span class="nt">&lt;/size&gt;</span>
-<span class="linenos">133</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>&quot;yellow&quot;<span class="nt">&lt;/on_color&gt;</span>
-<span class="linenos">134</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>&quot;gray50&quot;<span class="nt">&lt;/off_color&gt;</span>
-<span class="linenos">135</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>&quot;led-x1-alert&quot;<span class="nt">&lt;/halpin&gt;</span>
+<span class="linenos">133</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>"yellow"<span class="nt">&lt;/on_color&gt;</span>
+<span class="linenos">134</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>"gray50"<span class="nt">&lt;/off_color&gt;</span>
+<span class="linenos">135</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>"led-x1-alert"<span class="nt">&lt;/halpin&gt;</span>
 <span class="linenos">136</span><span class="w">            </span><span class="nt">&lt;/led&gt;</span>
 <span class="linenos">137</span><span class="w">            </span><span class="nt">&lt;led&gt;</span>
 <span class="linenos">138</span><span class="w">                </span><span class="nt">&lt;size&gt;</span>20<span class="nt">&lt;/size&gt;</span>
-<span class="linenos">139</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>&quot;yellow&quot;<span class="nt">&lt;/on_color&gt;</span>
-<span class="linenos">140</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>&quot;gray50&quot;<span class="nt">&lt;/off_color&gt;</span>
-<span class="linenos">141</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>&quot;led-x2-alert&quot;<span class="nt">&lt;/halpin&gt;</span>
+<span class="linenos">139</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>"yellow"<span class="nt">&lt;/on_color&gt;</span>
+<span class="linenos">140</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>"gray50"<span class="nt">&lt;/off_color&gt;</span>
+<span class="linenos">141</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>"led-x2-alert"<span class="nt">&lt;/halpin&gt;</span>
 <span class="linenos">142</span><span class="w">            </span><span class="nt">&lt;/led&gt;</span>
 <span class="linenos">143</span><span class="w">            </span><span class="nt">&lt;led&gt;</span>
 <span class="linenos">144</span><span class="w">                </span><span class="nt">&lt;size&gt;</span>20<span class="nt">&lt;/size&gt;</span>
-<span class="linenos">145</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>&quot;yellow&quot;<span class="nt">&lt;/on_color&gt;</span>
-<span class="linenos">146</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>&quot;gray50&quot;<span class="nt">&lt;/off_color&gt;</span>
-<span class="linenos">147</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>&quot;led-y-alert&quot;<span class="nt">&lt;/halpin&gt;</span>
+<span class="linenos">145</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>"yellow"<span class="nt">&lt;/on_color&gt;</span>
+<span class="linenos">146</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>"gray50"<span class="nt">&lt;/off_color&gt;</span>
+<span class="linenos">147</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>"led-y-alert"<span class="nt">&lt;/halpin&gt;</span>
 <span class="linenos">148</span><span class="w">            </span><span class="nt">&lt;/led&gt;</span>
 <span class="linenos">149</span><span class="w">            </span><span class="nt">&lt;led&gt;</span>
 <span class="linenos">150</span><span class="w">                </span><span class="nt">&lt;size&gt;</span>20<span class="nt">&lt;/size&gt;</span>
-<span class="linenos">151</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>&quot;yellow&quot;<span class="nt">&lt;/on_color&gt;</span>
-<span class="linenos">152</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>&quot;gray50&quot;<span class="nt">&lt;/off_color&gt;</span>
-<span class="linenos">153</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>&quot;led-z-alert&quot;<span class="nt">&lt;/halpin&gt;</span>
+<span class="linenos">151</span><span class="w">                </span><span class="nt">&lt;on_color&gt;</span>"yellow"<span class="nt">&lt;/on_color&gt;</span>
+<span class="linenos">152</span><span class="w">                </span><span class="nt">&lt;off_color&gt;</span>"gray50"<span class="nt">&lt;/off_color&gt;</span>
+<span class="linenos">153</span><span class="w">                </span><span class="nt">&lt;halpin&gt;</span>"led-z-alert"<span class="nt">&lt;/halpin&gt;</span>
 <span class="linenos">154</span><span class="w">            </span><span class="nt">&lt;/led&gt;</span>
 <span class="linenos">155</span><span class="w">        </span><span class="nt">&lt;/table&gt;</span>
 <span class="linenos">156</span><span class="w">        </span><span class="nt">&lt;label&gt;</span>
 <span class="linenos">157</span><span class="w">            </span><span class="cm">&lt;!-- vertical space --&gt;</span>
-<span class="linenos">158</span><span class="w">            </span><span class="nt">&lt;font&gt;</span>(&quot;DejaVu<span class="w"> </span>Sans&quot;,2)<span class="nt">&lt;/font&gt;</span>
+<span class="linenos">158</span><span class="w">            </span><span class="nt">&lt;font&gt;</span>("DejaVu<span class="w"> </span>Sans",2)<span class="nt">&lt;/font&gt;</span>
 <span class="linenos">159</span><span class="w">        </span><span class="nt">&lt;/label&gt;</span>
 <span class="linenos">160</span><span class="w">        </span><span class="nt">&lt;button&gt;</span>
-<span class="linenos">161</span><span class="w">            </span><span class="nt">&lt;halpin&gt;</span>&quot;gui-controllers-reset-button&quot;<span class="nt">&lt;/halpin&gt;</span>
+<span class="linenos">161</span><span class="w">            </span><span class="nt">&lt;halpin&gt;</span>"gui-controllers-reset-button"<span class="nt">&lt;/halpin&gt;</span>
 <span class="linenos">162</span><span class="w">            </span><span class="nt">&lt;disable_pin&gt;</span>True<span class="nt">&lt;/disable_pin&gt;</span>
-<span class="linenos">163</span><span class="w">            </span><span class="nt">&lt;text&gt;</span>&quot;Reset&quot;<span class="nt">&lt;/text&gt;</span>
+<span class="linenos">163</span><span class="w">            </span><span class="nt">&lt;text&gt;</span>"Reset"<span class="nt">&lt;/text&gt;</span>
 <span class="linenos">164</span><span class="w">        </span><span class="nt">&lt;/button&gt;</span>
 <span class="linenos">165</span><span class="w">    </span><span class="nt">&lt;/labelframe&gt;</span>
 </pre></div>
 </div>
 <p><strong>Control Buttons</strong>: Provides convenient buttons for common operations:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="linenos">170</span><span class="w">    </span><span class="nt">&lt;button&gt;</span>
-<span class="linenos">171</span><span class="w">        </span><span class="nt">&lt;halpin&gt;</span>&quot;gui-goto-zero-position-button&quot;<span class="nt">&lt;/halpin&gt;</span>
+<span class="linenos">171</span><span class="w">        </span><span class="nt">&lt;halpin&gt;</span>"gui-goto-zero-position-button"<span class="nt">&lt;/halpin&gt;</span>
 <span class="linenos">172</span><span class="w">        </span><span class="nt">&lt;disable_pin&gt;</span>True<span class="nt">&lt;/disable_pin&gt;</span>
-<span class="linenos">173</span><span class="w">        </span><span class="nt">&lt;text&gt;</span>&quot;Go<span class="w"> </span>to<span class="w"> </span>zero&quot;<span class="nt">&lt;/text&gt;</span>
+<span class="linenos">173</span><span class="w">        </span><span class="nt">&lt;text&gt;</span>"Go<span class="w"> </span>to<span class="w"> </span>zero"<span class="nt">&lt;/text&gt;</span>
 <span class="linenos">174</span><span class="w">    </span><span class="nt">&lt;/button&gt;</span>
 <span class="linenos">175</span><span class="w">    </span><span class="nt">&lt;label&gt;</span>
 <span class="linenos">176</span><span class="w">        </span><span class="cm">&lt;!-- vertical space --&gt;</span>
-<span class="linenos">177</span><span class="w">        </span><span class="nt">&lt;font&gt;</span>(&quot;DejaVu<span class="w"> </span>Sans&quot;,2)<span class="nt">&lt;/font&gt;</span>
+<span class="linenos">177</span><span class="w">        </span><span class="nt">&lt;font&gt;</span>("DejaVu<span class="w"> </span>Sans",2)<span class="nt">&lt;/font&gt;</span>
 <span class="linenos">178</span><span class="w">    </span><span class="nt">&lt;/label&gt;</span>
 <span class="linenos">179</span><span class="w">    </span><span class="nt">&lt;button&gt;</span>
-<span class="linenos">180</span><span class="w">        </span><span class="nt">&lt;halpin&gt;</span>&quot;gui-goto-stop-position-button&quot;<span class="nt">&lt;/halpin&gt;</span>
+<span class="linenos">180</span><span class="w">        </span><span class="nt">&lt;halpin&gt;</span>"gui-goto-stop-position-button"<span class="nt">&lt;/halpin&gt;</span>
 <span class="linenos">181</span><span class="w">        </span><span class="nt">&lt;disable_pin&gt;</span>True<span class="nt">&lt;/disable_pin&gt;</span>
-<span class="linenos">182</span><span class="w">        </span><span class="nt">&lt;text&gt;</span>&quot;Go<span class="w"> </span>to<span class="w"> </span>stop<span class="w"> </span>position&quot;<span class="nt">&lt;/text&gt;</span>
+<span class="linenos">182</span><span class="w">        </span><span class="nt">&lt;text&gt;</span>"Go<span class="w"> </span>to<span class="w"> </span>stop<span class="w"> </span>position"<span class="nt">&lt;/text&gt;</span>
 <span class="linenos">183</span><span class="w">    </span><span class="nt">&lt;/button&gt;</span>
 </pre></div>
 </div>
@@ -1716,8 +1716,8 @@ or
 </div>
 </section>
 </section>
-<section id="ladder-logic-programming">
-<span id="sec-linuxcnc-configuration-classic-ladder"></span><h2><span class="section-number">3.8.5. </span>Ladder Logic Programming<a class="headerlink" href="#ladder-logic-programming" title="Link to this heading">¶</a></h2>
+<section id="sec-linuxcnc-configuration-classic-ladder">
+<span id="ladder-logic-programming"></span><h2><span class="section-number">3.8.5. </span>Ladder Logic Programming<a class="headerlink" href="#sec-linuxcnc-configuration-classic-ladder" title="Link to this heading">¶</a></h2>
 <p>LinuxCNC includes the ClassicLadder component, a free implementation of a ladder interpreter published under the <a class="reference external" href="https://gnu.org/licenses/lgpl.html"><abbr title="GNU Lesser General Public License">LGPL</abbr></a>.</p>
 <p>Ladder logic, or the ladder programming language, is a method for drawing electrical logic diagrams. Originally conceived to describe control systems using relays, this approach has become a widely used graphical language for programming <abbr title="Programmable Logic Controller">PLC</abbr> devices. It derives its name from the fact that programs in this language resemble ladders, with two vertical rails and a series of horizontal rungs between them.</p>
 <p>To use ClassicLadder, you must load the <code class="docutils literal notranslate"><span class="pre">classicladder_rt</span></code> real-time module in <abbr title="Hardware Abstraction Layer">HAL</abbr> and add the <code class="docutils literal notranslate"><span class="pre">classicladder.0.refresh</span></code> function to the <code class="docutils literal notranslate"><span class="pre">servo-thread</span></code> thread using the following commands:</p>
@@ -1740,7 +1740,7 @@ or
 <span class="linenos">62</span><span class="k">loadusr</span> <span class="nv">classicladder</span> <span class="nv">myladder.clp</span> <span class="o">--</span><span class="nv">nogui</span>
 </pre></div>
 </div>
-<p>The LinuxCNC user manual <span id="id9">[<a class="reference internal" href="../../bibliography.html#id14" title="LinuxCNC Documentation. 2023. URL: https://linuxcnc.org/docs/.">lin23</a>]</span> includes a detailed guide to ClassicLadder. Another good introduction to ClassicLadder is <em>The Feral Engineer</em>’s “Classicladder tutorials” series on YouTube: <a class="reference external" href="https://www.youtube.com/playlist?list=PLTYvfbjLClpfAfJSGhZUecgXFwVPY5e09">https://www.youtube.com/playlist?list=PLTYvfbjLClpfAfJSGhZUecgXFwVPY5e09</a>.</p>
+<p>The LinuxCNC user manual <span class="bibtex-citation" id="id9">[<a class="reference internal" href="../../bibliography.html#id14" title="LinuxCNC Documentation. 2023. URL: https://linuxcnc.org/docs/.">lin23</a>]</span> includes a detailed guide to ClassicLadder. Another good introduction to ClassicLadder is <em>The Feral Engineer</em>’s “Classicladder tutorials” series on YouTube: <a class="reference external" href="https://www.youtube.com/playlist?list=PLTYvfbjLClpfAfJSGhZUecgXFwVPY5e09">https://www.youtube.com/playlist?list=PLTYvfbjLClpfAfJSGhZUecgXFwVPY5e09</a>.</p>
 </section>
 </section>
 
@@ -1773,13 +1773,13 @@ or
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2000–2022 LinuxCNC.org; 2025 Tomás Domínguez Bolaño, Valentín Barral Vales, Carlos José Escudero Cascón, and José Antonio García Naya (CITIC Research Center, University of A Coruña, Spain)
+                Copyright &#169; 2000–2022 LinuxCNC.org; 2026 Tomás Domínguez Bolaño, Valentín Barral Vales, Carlos José Escudero Cascón, and José Antonio García Naya (CITIC Research Center, University of A Coruña, Spain)
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Nov 26, 2025</div>
+              Last updated on Dec 10, 2026</div>
           </div>
           <div class="right-details">
             
@@ -1801,33 +1801,33 @@ or
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">3.8. LinuxCNC Configuration</a><ul>
-<li><a class="reference internal" href="#ini-configuration">3.8.1. INI Configuration</a><ul>
+<li><a class="reference internal" href="#sec-linuxcnc-configuration-ini">3.8.1. INI Configuration</a><ul>
 <li><a class="reference internal" href="#ini-configuration-file-format">3.8.1.1. .ini Configuration File Format</a></li>
-<li><a class="reference internal" href="#citic-gantry-robot-ini-configuration-file">3.8.1.2. <code class="docutils literal notranslate"><span class="pre">citic_gantry_robot.ini</span></code> Configuration File</a></li>
+<li><a class="reference internal" href="#sec-linuxcnc-configuration-ini-file">3.8.1.2. <code class="docutils literal notranslate"><span class="pre">citic_gantry_robot.ini</span></code> Configuration File</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#hal-configuration">3.8.2. <abbr title="Hardware Abstraction Layer">HAL</abbr> Configuration</a><ul>
+<li><a class="reference internal" href="#sec-linuxcnc-configuration-hal">3.8.2. <abbr title="Hardware Abstraction Layer">HAL</abbr> Configuration</a><ul>
 <li><a class="reference internal" href="#basic-concepts">3.8.2.1. Basic Concepts</a></li>
 <li><a class="reference internal" href="#interaction-with-hal-and-commands">3.8.2.2. Interaction with <abbr title="Hardware Abstraction Layer">HAL</abbr> and Commands</a></li>
-<li><a class="reference internal" href="#hal-file-format">3.8.2.3. .hal File Format</a></li>
+<li><a class="reference internal" href="#sec-linuxcnc-configuration-hal-format">3.8.2.3. .hal File Format</a></li>
 <li><a class="reference internal" href="#citic-gantry-robot-hal-configuration-file">3.8.2.4. <code class="docutils literal notranslate"><span class="pre">citic_gantry_robot.hal</span></code> Configuration File</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#hal-tools">3.8.3. <abbr title="Hardware Abstraction Layer">HAL</abbr> Tools</a><ul>
+<li><a class="reference internal" href="#sec-linuxcnc-configuration-hal-tools">3.8.3. <abbr title="Hardware Abstraction Layer">HAL</abbr> Tools</a><ul>
 <li><a class="reference internal" href="#halcmd">3.8.3.1. Halcmd</a></li>
 <li><a class="reference internal" href="#halshow">3.8.3.2. Halshow</a></li>
 <li><a class="reference internal" href="#halscope">3.8.3.3. Halscope</a></li>
 <li><a class="reference internal" href="#halreport">3.8.3.4. Halreport</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#pyvcp-python-virtual-control-panel">3.8.4. PyVCP (Python Virtual Control Panel)</a><ul>
+<li><a class="reference internal" href="#sec-linuxcnc-configuration-pyvcp">3.8.4. PyVCP (Python Virtual Control Panel)</a><ul>
 <li><a class="reference internal" href="#pyvcp-configuration">3.8.4.1. PyVCP Configuration</a></li>
 <li><a class="reference internal" href="#gui-panel-xml-configuration-file">3.8.4.2. <code class="docutils literal notranslate"><span class="pre">gui_panel.xml</span></code> Configuration File</a></li>
 <li><a class="reference internal" href="#pyvcp-integration-with-hal">3.8.4.3. PyVCP Integration with <abbr title="Hardware Abstraction Layer">HAL</abbr></a></li>
 <li><a class="reference internal" href="#gui-panel-hal-configuration-file">3.8.4.4. <code class="docutils literal notranslate"><span class="pre">gui_panel.hal</span></code> Configuration File</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#ladder-logic-programming">3.8.5. Ladder Logic Programming</a></li>
+<li><a class="reference internal" href="#sec-linuxcnc-configuration-classic-ladder">3.8.5. Ladder Logic Programming</a></li>
 </ul>
 </li>
 </ul>
@@ -1840,12 +1840,12 @@ or
     </aside>
   </div>
 </div><script src="../../_static/documentation_options.js?v=5929fcd5"></script>
-    <script src="../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     </body>
 </html>

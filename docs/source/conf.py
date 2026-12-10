@@ -7,15 +7,15 @@ import os
 import re
 import sys
 import textwrap
+
 import sphinx.builders.latex.transforms
-from sphinx.highlighting import lexers
 
 # extend system path
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(os.path.abspath("_extensions"))
-sys.path.append(os.path.abspath("_pygments"))
 
-from hal_lexer import HALLexer
-
+from _pygments.hal_lexer import HALLexer
+from sphinx.highlighting import lexers
 
 # register hal lexer
 lexers["hal"] = HALLexer()
@@ -49,7 +49,8 @@ class DummyTransform(sphinx.builders.latex.transforms.BibliographyTransform):
     def run(self, **kwargs):
         pass
 
-sphinx.builders.latex.transforms.BibliographyTransform = DummyTransform
+
+sphinx.builders.latex.transforms.BibliographyTransform = DummyTransform  # ty: ignore[invalid-assignment]
 
 # pygments_style = "manni"
 # pygments_dark_style = "monokai"

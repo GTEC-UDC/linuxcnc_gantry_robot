@@ -1,13 +1,15 @@
+# ruff: noqa: RUF012
+
 from pygments.lexer import RegexLexer
 from pygments.token import (
-    Text,
     Comment,
     Keyword,
     Name,
-    String,
     Number,
     Operator,
     Punctuation,
+    String,
+    Text,
 )
 
 
@@ -24,8 +26,10 @@ class HALLexer(RegexLexer):
         "root": [
             (r"#.*$", Comment),  # Comments start with #
             (
-                r"\b(loadrt|addf|setp|net|link|unlink|newinst|loadusr|"
-                r"unload|names|personality)\b",
+                (
+                    r"\b(loadrt|addf|setp|net|link|unlink|newinst|loadusr|"
+                    r"unload|names|personality)\b"
+                ),
                 Keyword,
             ),  # HAL commands
             (r"\b(true|false)\b", Keyword.Constant),  # Booleans `true` and `false`

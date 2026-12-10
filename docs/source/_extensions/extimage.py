@@ -25,18 +25,17 @@ import itertools
 from docutils.parsers.rst.directives.images import Image
 from sphinx.directives.patches import Figure
 
-
-sphinx_formats = ['html', 'latex', 'epub', 'texinfo', 'manpage', 'text']
-ext_image_options = ['height', 'width', 'scale', 'align', 'class']
-ext_figure_options = ext_image_options + ['figwidth', 'figclass']
+sphinx_formats = ["html", "latex", "epub", "texinfo", "manpage", "text"]
+ext_image_options = ["height", "width", "scale", "align", "class"]
+ext_figure_options = ext_image_options + ["figwidth", "figclass"]
 
 image_option_spec = Image.option_spec
 for opt, f in itertools.product(ext_image_options, sphinx_formats):
-    image_option_spec[f'{opt}-{f}'] = image_option_spec[opt]
+    image_option_spec[f"{opt}-{f}"] = image_option_spec[opt]
 
 figure_option_spec = Figure.option_spec
 for opt, f in itertools.product(ext_figure_options, sphinx_formats):
-    figure_option_spec[f'{opt}-{f}'] = figure_option_spec[opt]
+    figure_option_spec[f"{opt}-{f}"] = figure_option_spec[opt]
 
 
 class ExtImage(Image):
@@ -60,7 +59,7 @@ class ExtImage(Image):
         output_format = self.state.document.settings.env.app.builder.format
 
         for opt in ext_image_options:
-            opt_format = f'{opt}-{output_format}'
+            opt_format = f"{opt}-{output_format}"
             if opt_format in self.options:
                 self.options[opt] = self.options[opt_format]
 
@@ -85,7 +84,7 @@ class ExtFigure(Figure):
         output_format = self.state.document.settings.env.app.builder.format
 
         for opt in ext_figure_options:
-            opt_format = f'{opt}-{output_format}'
+            opt_format = f"{opt}-{output_format}"
             if opt_format in self.options:
                 self.options[opt] = self.options[opt_format]
 
@@ -93,5 +92,5 @@ class ExtFigure(Figure):
 
 
 def setup(app):
-    app.add_directive('ext-image', ExtImage)
-    app.add_directive('ext-figure', ExtFigure)
+    app.add_directive("ext-image", ExtImage)
+    app.add_directive("ext-figure", ExtFigure)

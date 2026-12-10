@@ -2,14 +2,14 @@
 
 This directory contains Python scripts and utilities for analyzing and calibrating the gantry robot system. The system integrates OptiTrack motion capture data with gantry robot position data to perform error analysis and calibration.
 
-**Important**: It is assumed that the gantry data is the commanded position of the gantry robot and the OptiTrack data is the actual position of the gantry robot.
+**Important**: It is assumed that the gantry data is the position measured by the encoders of the gantry robot (the encoder position) and the OptiTrack data is the actual position of the gantry robot.
 
 The scripts apply the alignment and correction as follows:
 
 - The **alignment** transforms the OptiTrack data to the coordinate system of the gantry.
 - The **correction** is applied to the gantry data. The corrected gantry positions are then compared with the aligned OptiTrack positions.
 
-The correction is applied to the gantry data because we are interested in the actual position of the gantry robot, and the correction model approximates it from the commanded position.
+The correction is applied to the gantry data because we are interested in the actual position of the gantry robot, and the correction model approximates it from the encoder position.
 
 ## System Overview
 
@@ -18,7 +18,7 @@ The system consists of several scripts to process and analyze the data:
 1. **Raw Data Visualization**: `plot_movement_gantry.py` and `plot_movement_optitrack.py` scripts to visualize the raw gantry and OptiTrack data before calibration.
 2. **Calibration**: `run_calibration.py` is the script that processes the raw data, performing the following steps:
    - **Alignment**: Temporal and spatial transformation of the OptiTrack data to the gantry coordinate system, using translation, rotation, and time shift transformations.
-   - **Correction**: Polynomial transformation of the gantry data, which approximates the actual position of the gantry robot.
+   - **Correction**: Polynomial transformation applied to the gantry data to correct intrinsic errors of the gantry robot.
 
 3. **Analysis**: Various scripts for plotting and analyzing the gantry and OptiTrack data, which can be executed after the calibration is complete:
    - `check_params.py`: Check the calibration parameters.
@@ -40,7 +40,9 @@ The system consists of several scripts to process and analyze the data:
    - `estimate_calibration_clock_drift.py`: Estimate the time offset and the clock drift.
    - `check_clock_drift_impact.py`: Check the effect of a clock drift on the calibration.
 
-5. **Validation with the RoboLoc-G dataset**: Scripts that apply the correction to the takes of the RoboLoc-G dataset, which were not used in the calibration:
+   If the LinuxCNC and Optitrack PCs clocks are synchronised with the same NTP server the clock drift should be close to 0.
+
+5. **Validation with the RoboLoc-G dataset**: Scripts to generate results using the RoboLoc-G dataset:
    - `validate_dataset.py`: Compare the OptiTrack and gantry positions of the dataset, before and after the correction.
    - `plot_dataset_errors.py`: Plot the error between OptiTrack and the gantry over time for each take.
    - `estimate_dataset_clock_drift.py`: Estimate the clock drift between the gantry and OptiTrack in the dataset.
@@ -49,7 +51,7 @@ After the calibration is performed, the calibration parameters can be used to co
 
 ## Calibration Process
 
-The calibration process performs two steps: **alignment** and **correction**. The alignment is applied to the OptiTrack data and the correction to the gantry data.
+The calibration process performs two steps: **alignment** and **correction**.
 
 ### Step 1: Alignment
 
@@ -81,7 +83,7 @@ x^k \\ y^k \\ z^k
 \end{bmatrix}
 $$
 
-where $x, y, z$ are the gantry position coordinates (the commanded position of the gantry robot), $x', y', z'$ are the corrected position coordinates (the actual position of the gantry robot), and $\mathbf{c}$ and $\mathbf{A}_1, \dots, \mathbf{A}_n$ are the vector and the $3 \times 3$ matrices that need to be optimized.
+where $x, y, z$ are the gantry position coordinates (the encoder position of the gantry robot), $x', y', z'$ are the corrected position coordinates (the actual position of the gantry robot plus a residual error), and $\mathbf{c}$ and $\mathbf{A}_1, \dots, \mathbf{A}_n$ are the $3 \times 1$ vector and the $3 \times 3$ matrices that need to be optimized.
 
 This transformation consists of:
 
@@ -136,16 +138,16 @@ $$\mathbf{J} = \frac{\partial \mathbf{f}}{\partial [x, y, z]} = \sum_{k=1}^{n} k
 
 The Jacobian matrix must be invertible throughout the robot's workspace. This is tested using an approach based on the Neumann series.
 
-The Neumann series states that $(\mathbf{I} - \mathbf{T})$ is invertible if $\|\mathbf{T}\| < 1$, where $\mathbf{I}$ is the identity matrix and $\|\cdot\|$ denotes a matrix norm.
+The Neumann series states that $(\mathbf{I} - \mathbf{T})$ is invertible if $\lVert \mathbf{T} \rVert < 1$, where $\mathbf{I}$ is the identity matrix and $\lVert \cdot \rVert$ denotes a matrix norm.
 
-For a matrix of the form $\mathbf{X} + \mathbf{Y} = \mathbf{X}(\mathbf{I} + \mathbf{X}^{-1}\mathbf{Y})$, the matrix has an inverse if $\|\mathbf{X}^{-1}\mathbf{Y}\| < 1$.
+For a matrix of the form $\mathbf{X} + \mathbf{Y} = \mathbf{X}(\mathbf{I} - (-\mathbf{X}^{-1}\mathbf{Y}))$, the matrix has an inverse if $\lVert -\mathbf{X}^{-1}\mathbf{Y} \rVert < 1$.
 
 Applying this to our Jacobian:
 
 - $\mathbf{X} = \mathbf{A}_1$
 - $\mathbf{Y} = \sum_{k=2}^{n} k \cdot \mathbf{A}_k \cdot \text{diag}(x, y, z)^{k-1}$
 
-Therefore, the Jacobian $\mathbf{J}$ is invertible if $\mathbf{A}_1$ is invertible and $\|\mathbf{A}_1^{-1} \mathbf{Y}\| < 1$ for every $x, y, z$ in the joint space bounds.
+Therefore, the Jacobian $\mathbf{J}$ is invertible if $\mathbf{A}_1$ is invertible and $\lVert \mathbf{A}_1^{-1} \mathbf{Y} \rVert < 1$ for every $x, y, z$ in the joint space bounds.
 
 The entry in row $i$ and column $j$ of $\mathbf{A}_1^{-1} \mathbf{Y}$ depends only on the coordinate of column $j$, so its absolute value is at most $\sum_{k=2}^{n} k \cdot |[\mathbf{A}_1^{-1} \mathbf{A}_k]_{ij}| \cdot \hat{x}_j^{k-1}$, where $\hat{x}_j$ is the maximum absolute value of that coordinate in the joint space bounds. The `check_params.py` script computes the matrix of these bounds and checks that its 1-norm or its infinity-norm is below one, which is sufficient for the condition to hold.
 
@@ -209,11 +211,9 @@ The OptiTrack data is the CSV exported from the OptiTrack Motive software. The f
 
 ## Usage Examples
 
-We will use the measurement `2025-04-09` (located in `../measurements/2025-04-09/`) to explain the code functionality. By default the scripts use the files of this measurement (`take_gantry.csv`, `take_optitrack.csv`, `config.json`, and `calibration.json`). The default paths are defined in `defaults.py`.
+We will use the measurement `2025-04-09` (located in `../measurements/2025-04-09/`) to explain the code functionality. By default the scripts use the files of this measurement (`take_gantry.csv`, `take_optitrack.csv`, `config.json`, and `calibration.json`). The only exception is the `run_calibration.py` script, which writes the calibration file. By default, it looks for the files in the working directory (see the Run the calibration section below).
 
-To use the files of another measurement, specify them by command line arguments (run a script with `--help` to see its arguments).
-
-The only exception is the `run_calibration.py` script, which writes the calibration file. By default, it looks for the files in the working directory (see the Run the calibration section below).
+The default paths of the measurement files used by the scripts are defined in `defaults.py`. To use the files of another measurement, specify them by command line arguments (run a script with `--help` to see its arguments).
 
 ### Gantry and OptiTrack Path Visualization
 
@@ -245,7 +245,7 @@ i/o: Jump to start/end
 
 Before running the calibration script, you need to create a JSON configuration file, by default named `config.json`. The configuration file defines the calibration parameters, data processing options, and analysis settings. The configuration format follows the structure defined in the `CalibrationConfig` class in `data.py`, allowing you to customize:
 
-- Alignment parameters and `minimize_options` settings
+- Alignment parameters
 - Correction parameters
 - Frame skipping ranges for excluding poor tracking data
 
@@ -284,7 +284,7 @@ Some important considerations:
 
 - The `init_time_offset` field of the `alignment` section is the initial value, in seconds, of the time shift between OptiTrack and the gantry. If not specified, 0 is used.
 
-  Important: The search of the time shift is local, so this value may be needed to be set manually, close to the real time shift, for the optimization to converge to the optimal value.
+  Important: The initial time offset may need to be set manually to a value close to the real time shift for the optimization to converge to the optimal value, otherwise it may result in a local minimum.
 
 - The `degree` parameter of the `correction` section is the highest power of the x, y, and z coordinates in the correction transformation (see the Correction step above). If not specified, `[2, 2, 1]` is used. The same degree is used to reject samples.
 
@@ -292,7 +292,7 @@ Some important considerations:
 
   The spread is measured with the [median absolute deviation](https://en.wikipedia.org/wiki/Median_absolute_deviation) rather than with the standard deviation, because the standard deviation is itself inflated by the very samples we are looking for, which raises the threshold until they pass it. The MAD is scaled by 1.4826 so that it matches the standard deviation for Gaussian data and `sigma` keeps its usual meaning.
 
-- The `skip_samples` section of the `correction` is a list of sample ranges to exclude by hand, given as tuples with the first and last index of each range. It is superseded by `reject_samples` and disabled by default, and remains for captures that need a specific interval out. In the `2025-04-09` measurement it excludes the samples 0 to 3500.
+- The `skip_samples` section of the `correction` is a list of sample ranges to exclude by hand, given as tuples with the first and last index of each range. It is superseded by `reject_samples` and disabled by default, and remains for captures that need a specific interval out.
 
 - Samples removed by either mechanism are dropped from the returned data as well, so the statistics and the figures are computed over the same samples as the fit.
 
@@ -414,48 +414,48 @@ The `calibxyzkins` module included in this repository can be used to calibrate t
 python print_calibxyzkins_config.py
 ```
 
-The script outputs the HAL parameters of the calibration matrices $\mathbf{A}_1$ to $\mathbf{A}_n$ and of the vector $\mathbf{c}$, with $n$ the degree of the correction model of the calibration file. The module creates the parameters of the matrices up to the degree given by its `degree` parameter, so it must be loaded with the degree of the correction model (for example, `loadrt calibxyzkins coordinates=xyyz degree=3`). The module implements the transformation up to degree 5. For the calibration file of the `2025-04-09` measurement, of degree three, it outputs the following HAL configuration:
+The script outputs the HAL parameters of the calibration matrices $\mathbf{A}_1$ to $\mathbf{A}_n$ and of the vector $\mathbf{c}$, with $n$ the degree of the correction model. For the calibration file of the `2025-04-09` measurement, of degree three, it outputs the following HAL configuration:
 
 ```text
-# The calibxyzkins module must be loaded with degree=3
+# Load the calibxyzkins module with degree=3
 
 # Calibration matrix A1
 setp calibxyzkins.calib-a1.xx 1.00453144
-setp calibxyzkins.calib-a1.xy 0.0006060829668
-setp calibxyzkins.calib-a1.xz 0.01190260298
-setp calibxyzkins.calib-a1.yx -0.004710143219
+setp calibxyzkins.calib-a1.xy 0.0006060828367
+setp calibxyzkins.calib-a1.xz 0.01190260369
+setp calibxyzkins.calib-a1.yx -0.004710142901
 setp calibxyzkins.calib-a1.yy 1.001237522
-setp calibxyzkins.calib-a1.yz 0.003901566711
-setp calibxyzkins.calib-a1.zx 0.001472640288
-setp calibxyzkins.calib-a1.zy -0.00597684889
+setp calibxyzkins.calib-a1.yz 0.00390156668
+setp calibxyzkins.calib-a1.zx 0.001472640123
+setp calibxyzkins.calib-a1.zy -0.005976848978
 setp calibxyzkins.calib-a1.zz 1.000135891
 
 # Calibration matrix A2
-setp calibxyzkins.calib-a2.xx -2.285671595e-06
-setp calibxyzkins.calib-a2.xy 4.970607672e-07
+setp calibxyzkins.calib-a2.xx -2.285671559e-06
+setp calibxyzkins.calib-a2.xy 4.970609253e-07
 setp calibxyzkins.calib-a2.xz 0
-setp calibxyzkins.calib-a2.yx 1.373238973e-06
-setp calibxyzkins.calib-a2.yy 6.381111199e-07
+setp calibxyzkins.calib-a2.yx 1.373238758e-06
+setp calibxyzkins.calib-a2.yy 6.381111925e-07
 setp calibxyzkins.calib-a2.yz 0
-setp calibxyzkins.calib-a2.zx -9.16928908e-07
-setp calibxyzkins.calib-a2.zy 1.460611551e-06
+setp calibxyzkins.calib-a2.zx -9.169289307e-07
+setp calibxyzkins.calib-a2.zy 1.46061153e-06
 setp calibxyzkins.calib-a2.zz 0
 
 # Calibration matrix A3
-setp calibxyzkins.calib-a3.xx 3.088439582e-10
-setp calibxyzkins.calib-a3.xy -1.726905844e-10
+setp calibxyzkins.calib-a3.xx 3.088439507e-10
+setp calibxyzkins.calib-a3.xy -1.726906173e-10
 setp calibxyzkins.calib-a3.xz 0
-setp calibxyzkins.calib-a3.yx -1.310698088e-10
-setp calibxyzkins.calib-a3.yy -9.461374443e-11
+setp calibxyzkins.calib-a3.yx -1.310697717e-10
+setp calibxyzkins.calib-a3.yy -9.461375017e-11
 setp calibxyzkins.calib-a3.yz 0
-setp calibxyzkins.calib-a3.zx 1.405389167e-10
-setp calibxyzkins.calib-a3.zy -5.941468316e-11
+setp calibxyzkins.calib-a3.zx 1.405389191e-10
+setp calibxyzkins.calib-a3.zy -5.941468087e-11
 setp calibxyzkins.calib-a3.zz 0
 
 # Calibration vector c
-setp calibxyzkins.calib-c.x 8.468703477
-setp calibxyzkins.calib-c.y 2.221451156
-setp calibxyzkins.calib-c.z 3.838348357
+setp calibxyzkins.calib-c.x 8.468704126
+setp calibxyzkins.calib-c.y 2.221450945
+setp calibxyzkins.calib-c.z 3.838349232
 ```
 
 ### Corrected Gantry and OptiTrack Path Visualization
@@ -494,9 +494,9 @@ The positioning errors between gantry and OptiTrack data over time can be plotte
 python plot_errors.py
 ```
 
-The script accepts the option `--time-unit` to specify the unit of the x-axis. The available options are `s` (seconds) and `samples`, the row of the processed data. The default is `s` (seconds). The `samples` option can be used to check the ranges of samples with poor tracking quality, which can then be skipped by setting them in the `skip_samples` ranges of the configuration file.
+The script accepts the option `--time-unit` to specify the unit of the x-axis, which can be `s` (seconds) or `samples`. The default is `s` (seconds). The `samples` option can be used to check the ranges of samples with poor tracking quality, which can then be skipped by setting them in the `skip_samples` ranges of the configuration file.
 
-The script also accepts the `--no-correct` flag to show the errors without applying the correction transformation to the gantry position.
+The script also accepts the `--no-correct` flag to show the gantry position without applying the correction transformation.
 
 The image below shows the positioning errors over time with the `--no-correct` flag, i.e., without applying the correction transformation to the gantry position.
 
@@ -514,7 +514,7 @@ Positioning errors scatter plots between gantry and OptiTrack data can be plotte
 python plot_errors_scatter.py
 ```
 
-The script also accepts the `--no-correct` flag to show the errors without applying the correction transformation to the gantry position.
+The script also accepts the `--no-correct` flag to show the gantry position without applying the correction transformation.
 
 The image below shows the positioning errors scatter plots with the `--no-correct` flag, i.e., without applying the correction transformation to the gantry position.
 

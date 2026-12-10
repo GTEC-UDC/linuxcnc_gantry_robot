@@ -4,7 +4,7 @@ A LinuxCNC kinematics module that provides coordinate transformations for cartes
 
 ## Overview
 
-The `calibxyzkins` module extends the standard trivial kinematics by applying a mathematical correction to compensate for systematic positioning errors in gantry robots and similar cartesian machines. This is particularly useful for correcting:
+The `calibxyzkins` module extends the standard LinuxCNC trivial kinematics module `trivkins` by applying a mathematical correction to compensate for systematic positioning errors in gantry robots and similar cartesian machines. This is particularly useful for correcting:
 
 - Mechanical inaccuracies in manufacturing or assembly
 - Structural deformations under load
@@ -13,7 +13,7 @@ The `calibxyzkins` module extends the standard trivial kinematics by applying a 
 
 ## Coordinate Transformation
 
-The module implements a coordinate transformation that corrects the relationship between joint positions and actual machine coordinates using a polynomial of degree $n$ without cross terms:
+The module implements a coordinate transformation that corrects the relationship between joint positions and actual machine coordinates using a polynomial transformation of degree $n$ without cross terms:
 
 $$
 \begin{bmatrix}
@@ -65,7 +65,7 @@ sudo make install
 
 ### Loading the Module
 
-The module can be loaded as any other HAL component. Depending on the machine configuration, the `coordinates` parameter can be used to specify the axis-to-joint mapping, and the `degree` parameter to set the degree of the coordinate transformation.
+The module can be loaded as any other HAL component.
 
 Examples:
 
@@ -105,7 +105,7 @@ Specifies the degree $n$ of the coordinate transformation, an integer from 1 to 
 - **degree=2**: Adds the quadratic terms, with $\mathbf{A}_2$
 - **degree=3**: Adds the cubic terms, with $\mathbf{A}_3$
 
-The module fails to load if the degree is outside this range. The maximum degree is set at compile time with the `CALIB_XYZ_MAX_DEGREE` macro.
+The maximum degree is set to 5 at compile time with the `CALIB_XYZ_MAX_DEGREE` macro. The module fails to load if the degree is outside the valid range.
 
 ## HAL Parameters
 

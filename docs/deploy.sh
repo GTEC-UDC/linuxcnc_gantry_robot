@@ -106,7 +106,10 @@ GHPAGES_WORKTREE=$(mktemp -d)
 
 # Create or checkout gh-pages branch in worktree
 print_status "Creating gh-pages worktree..."
-if git show-ref --verify --quiet refs/heads/gh-pages; then
+if {
+    git show-ref --verify --quiet refs/heads/gh-pages ||
+        git show-ref --verify --quiet refs/remotes/origin/gh-pages
+}; then
     git worktree add "$GHPAGES_WORKTREE" gh-pages
 else
     git worktree add --orphan "$GHPAGES_WORKTREE" -b gh-pages
